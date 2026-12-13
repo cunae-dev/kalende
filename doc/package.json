@@ -1,0 +1,18 @@
+{
+  "name": "@kalende/doc",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Documentation de Kalende (doc.kalende.fr), construite avec Docusaurus. Hors des workspaces : jamais dans l'image de l'application.",
+  "scripts": {
+    "start": "docusaurus start",
+    "build": "docusaurus build && node scripts/check-build.ts",
+    "serve": "docusaurus serve"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

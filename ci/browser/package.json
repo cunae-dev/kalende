@@ -1,0 +1,9 @@
+{
+  "name": "kalende-ci-browser",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1"
+  }
+}

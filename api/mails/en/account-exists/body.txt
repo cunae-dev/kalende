@@ -1,0 +1,13 @@
+Hi,
+
+Someone, maybe you, tried to create a Kalende account with this address. You already have one: just sign in.
+
+{{link}}
+
+Forgot your password? Choose “Forgot password” on the sign-in page.
+
+If this wasn’t you, ignore this email: nothing has changed on your account.
+
+—
+Kalende, keeping track of your subscriptions and recurring expenses.
+This email is sent automatically: please don’t reply.

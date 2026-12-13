@@ -1,0 +1,16 @@
+Hi {{displayName}},
+
+An invitation is waiting for you: join {{householdName}} on Kalende to keep track of subscriptions and recurring expenses together.
+
+You already have an account with this address: you keep it, with the same password.
+
+Warning: by joining {{householdName}}, you leave your current space, {{currentHouseholdName}}. If you are its only member, it will be deleted with its data: remember to export it first, with “Export my data” in Settings.
+
+Nothing changes until you confirm: sign in, and Kalende shows you what changes before asking for your agreement. The link is valid for {{expiresIn}}:
+{{link}}
+
+Weren’t expecting this invitation? Ignore this email: nothing changes on your account.
+
+—
+Kalende, keeping track of your subscriptions and recurring expenses.
+This email is sent automatically: please don’t reply.

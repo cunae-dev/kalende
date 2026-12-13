@@ -1,0 +1,11 @@
+Hi {{displayName}},
+
+You want to use this address for your Kalende account. Confirm it with this link, valid for {{expiresIn}} and usable only once:
+
+{{link}}
+
+Didn’t ask for this? Ignore this email: your account address stays the same.
+
+—
+Kalende, keeping track of your subscriptions and recurring expenses.
+This email is sent automatically: please don’t reply.

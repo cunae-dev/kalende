@@ -1,0 +1,16 @@
+Bonjour {{displayName}},
+
+Une invitation vous attend : rejoignez {{householdName}} sur Kalende pour suivre ensemble abonnements et dépenses récurrentes.
+
+Vous avez déjà un compte avec cette adresse : vous le gardez, avec le même mot de passe.
+
+Attention : en rejoignant {{householdName}}, vous quittez votre espace actuel, {{currentHouseholdName}}. S’il n’a pas d’autre membre, il sera supprimé avec ses données : pensez à les exporter avant, avec « Exporter mes données » dans les Paramètres.
+
+Rien ne change tant que vous n’avez pas confirmé : connectez-vous, Kalende vous montre ce qui change avant de vous demander votre accord. Le lien est valable {{expiresIn}} :
+{{link}}
+
+Vous ne vous attendiez pas à cette invitation ? Ignorez ce mail : rien ne change sur votre compte.
+
+—
+Kalende, le suivi des abonnements et des dépenses récurrentes.
+Ce mail est envoyé automatiquement : inutile d’y répondre.

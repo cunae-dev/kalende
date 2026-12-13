@@ -1,0 +1,1593 @@
+openapi: 3.1.0
+info:
+  title: Kalende API
+  version: 1.0.0
+  description: >
+    Contrat 0.4.0 (#71, #59, #60), après 0.3.1. Règles métier et refus : modele-de-donnees.md.
+    Montants en centimes entiers ; dates civiles YYYY-MM-DD.
+    Même API pour le mode multi (KALENDE_MODE=multi, plusieurs espaces, adresse mail seule) et le mode
+    standalone (un seul espace, pseudo ; défaut) : chaque donnée appartient
+    à un espace, celui de la session ; un identifiant d'un autre espace répond comme un identifiant
+    inconnu (404 dans le chemin, 422 dans le corps).
+    401 est réservé à la session et au refus de /auth/login.
+    Pas d'énumération de comptes sur les routes publiques ni par les invitations.
+    Tant que mustChangePassword est vrai, seules GET /auth/me, PUT /auth/password et
+    POST /auth/logout répondent ; les autres : 403 password_change_required.
+    Chaque réponse porte X-Request-Id (16 caractères hexadécimaux, #56), aussi dans requestId des
+    erreurs : à donner pour un signalement ; l'exploitant retrouve la requête au journal (reqId).
+    Jetons personnels (#67) : « Authorization: Bearer kal_… » accède aux données de l'espace comme une
+    session, en lecture seule (scope read : GET seulement, sinon 403 token_read_only) ou en lecture-écriture ;
+    jamais au compte, aux jetons ni aux membres en écriture (403 token_forbidden).
+servers:
+  - url: /api/v1
+security:
+  - bearer: []
+paths:
+  /health:
+    servers: [{ url: /api }]
+    get:
+      operationId: health
+      summary: Vivacité (#57) - le serveur répond, sans vérifier la base
+      description: "Pour le contrôle du conteneur : ne dépend pas de la base, pour qu'une base arrêtée ne fasse pas redémarrer l'application en boucle."
+      security: []
+      responses:
+        "200":
+          description: Le serveur répond
+          content: { application/json: { schema: { type: object, required: [status], properties: { status: { const: ok } } } } }
+  /ready:
+    servers: [{ url: /api }]
+    get:
+      operationId: ready
+      summary: Disponibilité (#57) - le serveur et la base répondent
+      description: >-
+        Vérifie la base (SELECT 1) en 2 secondes au plus. 503 si elle est injoignable ou figée, sans détail
+        interne (ni message, ni hôte) ; la raison est écrite au journal du serveur. Pour la supervision.
+      security: []
+      responses:
+        "200":
+          description: Serveur et base disponibles
+          content: { application/json: { schema: { type: object, required: [status], properties: { status: { const: ok } } } } }
+        "503":
+          description: Base injoignable ; Retry-After 5
+          content: { application/json: { schema: { type: object, required: [status], properties: { status: { const: unavailable } } } } }
+  /meta:
+    get:
+      operationId: getMeta
+      summary: Vérifier l'adresse d'un serveur Kalende
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [name, version, mode, signupOpen, setupRequired, mailEnabled, iconLibrary, demo]
+                properties:
+                  name: { const: kalende }
+                  version: { type: string }
+                  mode: { enum: [standalone, multi], description: "Mode de l'instance (#85). Un serveur 0.4 rend encore service (= multi) ou selfhost (= standalone)." }
+                  signupOpen: { type: boolean, description: KALENDE_SIGNUP vaut open }
+                  setupRequired: { type: boolean, description: Chez soi et aucun compte }
+                  mailEnabled: { type: boolean, description: SMTP configuré }
+                  iconLibrary: { type: boolean, description: "Bibliothèque d'icônes active (#81) ; false si KALENDE_ICON_LIBRARY=off" }
+                  demo:
+                    description: "Démo (#65, KALENDE_DEMO=on) : identifiants publics du compte de démonstration, à préremplir ; null hors démo"
+                    anyOf:
+                      - type: object
+                        required: [identifier, password]
+                        properties:
+                          identifier: { type: string, description: "Compte français. Pseudo en standalone, adresse en multi" }
+                          password: { type: string }
+                          accounts:
+                            type: object
+                            description: "Un compte par langue, même mot de passe, données d'exemple dans cette langue (#88)"
+                            properties:
+                              fr: { type: object, required: [identifier], properties: { identifier: { type: string } } }
+                              en: { type: object, required: [identifier], properties: { identifier: { type: string } } }
+                      - type: "null"
+  /setup:
+    post:
+      operationId: setup
+      summary: Premier lancement chez soi (#59). Crée l'espace et l'admin, ouvre sa session
+      description: >
+        Avec SMTP, une adresse fournie reçoit aussitôt un lien de confirmation ; sans SMTP, elle reste
+        non confirmée.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [code, username, password, displayName, householdName, currency, timezone]
+              properties:
+                code: { type: string, description: Code d'installation (journal du serveur ou KALENDE_SETUP_CODE) }
+                username: { $ref: "#/components/schemas/Username" }
+                password: { $ref: "#/components/schemas/Password" }
+                displayName: { $ref: "#/components/schemas/Name" }
+                email: { $ref: "#/components/schemas/Email" }
+                householdName: { $ref: "#/components/schemas/Name" }
+                currency: { $ref: "#/components/schemas/Currency" }
+                timezone: { type: string, examples: [Europe/Paris] }
+                locale: { $ref: "#/components/schemas/Locale" }
+      responses:
+        "201": { $ref: "#/components/responses/Session" }
+        "403": { description: "Code d'installation faux (invalid_setup_code)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "Mode multi, ou un compte existe déjà (setup_unavailable)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/signup:
+    post:
+      operationId: signup
+      summary: Inscription. Crée un compte non validé et son espace ; l'inscrit en est l'admin
+      description: >
+        Réponse 202 identique que l'adresse soit libre, déjà prise ou en attente de validation.
+        Adresse libre : compte et espace créés, mail de validation (lien et code).
+        Inscription en attente : remplacée, nouveau mail.
+        Tout autre compte, adresse vérifiée ou non : rien n'est créé ni modifié ; mail « vous avez déjà un compte ».
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, password, displayName, householdName, currency, timezone]
+              properties:
+                email: { $ref: "#/components/schemas/Email" }
+                password: { $ref: "#/components/schemas/Password" }
+                displayName: { $ref: "#/components/schemas/Name" }
+                householdName: { $ref: "#/components/schemas/Name" }
+                currency: { $ref: "#/components/schemas/Currency" }
+                timezone: { type: string, examples: [Europe/Paris] }
+                locale: { $ref: "#/components/schemas/Locale" }
+      responses:
+        "202": { $ref: "#/components/responses/Accepted" }
+        "403": { description: "Inscription fermée (KALENDE_SIGNUP), code signup_closed", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/verify:
+    post:
+      operationId: verifyEmail
+      summary: Valider une inscription (ouvre une session) ou confirmer une nouvelle adresse (sans session)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [token]
+                  properties:
+                    token: { type: string, description: Jeton du lien du mail }
+                    password: { type: string, maxLength: 200, description: "Inscription en attente (#75) : mot de passe choisi à l'inscription, obligatoire" }
+                - type: object
+                  additionalProperties: false
+                  required: [email, code]
+                  properties:
+                    email: { $ref: "#/components/schemas/Email" }
+                    code: { type: string, pattern: "^[0-9]{6}$" }
+                    password: { type: string, maxLength: 200, description: "Mot de passe choisi à l'inscription, obligatoire (#75)" }
+      responses:
+        "201": { $ref: "#/components/responses/Session" }
+        "204": { description: "Adresse confirmée (jeton de lien seulement), aucune session" }
+        "422":
+          description: >-
+            Jeton ou code invalide, expiré, déjà utilisé ou trop d'essais (invalid_code, même réponse dans tous
+            les cas). Inscription en attente (#75) : password_required sans mot de passe, invalid_password s'il est
+            faux ; dans ces deux cas le lien ou le code reste valable.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/verify/resend:
+    post:
+      operationId: resendVerification
+      summary: Renvoyer le mail de validation (202 identique dans tous les cas)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email]
+              properties:
+                email: { $ref: "#/components/schemas/Email" }
+      responses:
+        "202": { $ref: "#/components/responses/Accepted" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/email/verification:
+    post:
+      operationId: sendEmailVerification
+      summary: Renvoyer le lien de confirmation de son adresse
+      responses:
+        "202": { $ref: "#/components/responses/Accepted" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { description: "mail_disabled, no_email ou already_verified", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/login:
+    post:
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [identifier, password]
+              properties:
+                identifier: { type: string, maxLength: 254, description: "Service : adresse. Chez soi : pseudo, ou adresse si SMTP est configuré. Insensible à la casse" }
+                password: { type: string }
+      responses:
+        "201": { $ref: "#/components/responses/Session" }
+        "401": { description: "invalid_credentials, même réponse pour tout refus", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { description: "rate_limited (10 essais par minute et par adresse IP) ou too_many_attempts (10 échecs en 15 minutes sur ce compte, #75), avec Retry-After", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "403": { description: "Mot de passe juste mais inscription pas encore validée (email_not_verified)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /auth/logout:
+    post:
+      operationId: logout
+      responses:
+        "204": { description: Session révoquée }
+        "401": { $ref: "#/components/responses/Problem" }
+  /auth/me:
+    get:
+      operationId: getMe
+      responses:
+        "200": { $ref: "#/components/responses/User" }
+        "401": { $ref: "#/components/responses/Problem" }
+    patch:
+      operationId: updateMe
+      summary: Son pseudo, son nom affiché, son adresse ; currentPassword exigé pour pseudo ou adresse
+      description: >
+        Avec SMTP, une nouvelle adresse reste en attente (pendingEmail) jusqu'à sa confirmation, et la
+        réponse ne dit pas si elle appartient à un autre compte. username : chez soi seulement.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                username: { $ref: "#/components/schemas/Username" }
+                displayName: { $ref: "#/components/schemas/Name" }
+                email: { anyOf: [{ $ref: "#/components/schemas/Email" }, { type: "null" }] }
+                currentPassword: { type: string }
+                locale: { anyOf: [{ $ref: "#/components/schemas/Locale" }, { type: "null" }], description: "Langue (#83), sans mot de passe ; null : défaut (fr)" }
+      responses:
+        "200": { $ref: "#/components/responses/User" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: "username en mode multi (multi_mode)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "username_taken ; email_taken (standalone sans SMTP) ; email_required (retrait en mode multi) ; mail_disabled (changement en mode multi sans SMTP)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Champ refusé, ou currentPassword manquant ou faux", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteMe
+      summary: Supprimer son propre compte (#112), avec son mot de passe
+      description: >-
+        Les revenus dont ce compte est le bénéficiaire sont supprimés avec lui ; les autres données
+        de l'espace restent. Le dernier membre emporte l'espace. Un admin qui n'est pas le dernier
+        membre doit laisser un autre admin actif, ou demander deleteHousehold. Un jeton d'API ne
+        peut pas supprimer un compte.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [password]
+              properties:
+                password: { type: string, maxLength: 200 }
+                deleteHousehold: { type: boolean, description: "Admin seulement : supprime aussi l'espace et tous ses comptes" }
+      responses:
+        "204": { description: Compte supprimé ; sessions et jetons fermés }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: "deleteHousehold par un non-admin (forbidden), jeton d'API (token_forbidden), démo (demo_mode)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "Dernier admin actif de l'espace (last_admin) : nommer un autre admin ou demander deleteHousehold", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Mot de passe faux (champ password, code invalid_password)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/password:
+    put:
+      operationId: changeOwnPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword: { type: string }
+                newPassword: { $ref: "#/components/schemas/Password" }
+      responses:
+        "204": { description: "Mot de passe changé, sessions révoquées" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422":
+          description: Mot de passe actuel faux (champ currentPassword) ou nouveau refusé
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /auth/password/forgot:
+    post:
+      operationId: forgotPassword
+      summary: Demander un lien de réinitialisation (202 identique quel que soit le compte)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [identifier]
+              properties:
+                identifier: { type: string, maxLength: 254, description: "Adresse ; chez soi aussi pseudo" }
+      responses:
+        "202": { $ref: "#/components/responses/Accepted" }
+        "409": { description: "SMTP non configuré (mail_disabled)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/password/reset:
+    post:
+      operationId: resetPassword
+      summary: Choisir un nouveau mot de passe avec le jeton du lien ou le code du mail ; révoque toutes les sessions
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [token, newPassword]
+                  properties:
+                    token: { type: string, maxLength: 200 }
+                    newPassword: { $ref: "#/components/schemas/Password" }
+                - type: object
+                  additionalProperties: false
+                  required: [identifier, code, newPassword]
+                  properties:
+                    identifier: { type: string, minLength: 1, maxLength: 254 }
+                    code: { type: string, pattern: '^[0-9]{6}$' }
+                    newPassword: { $ref: "#/components/schemas/Password" }
+      responses:
+        "204": { description: Mot de passe changé ; adresse validée ; aucune session ouverte }
+        "422":
+          description: Lien ou code invalide, expiré ou déjà utilisé (code invalid_token, même réponse), ou mot de passe refusé
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/join/preview:
+    post:
+      operationId: previewJoin
+      summary: Aperçu avant de rejoindre l'espace qui invite un compte existant ; ne change rien
+      description: >
+        Lien du mail « rejoindre » (/rejoindre?token=…), reçu quand l'adresse invitée a déjà un compte
+        dans un autre espace. Un compte n'a qu'un espace : le rejoindre fait quitter l'actuel.
+        Session du compte qui tient l'adresse obligatoire (jeton d'API refusé). outcome : leave (on quitte
+        l'espace actuel, qui garde ses membres) ; delete_household (seul membre : l'espace actuel et ses
+        données seront supprimés) ; last_admin (dernier admin actif d'un espace qui garde des membres :
+        refusé tant qu'un autre admin n'est pas nommé). removedIncomes : revenus à son nom dans l'espace
+        actuel, supprimés au départ.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [token]
+              properties:
+                token: { type: string, minLength: 1, maxLength: 200 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [householdName, currentHouseholdName, role, outcome, removedIncomes]
+                properties:
+                  householdName: { type: string, description: Espace qui invite }
+                  currentHouseholdName: { type: string, description: Espace quitté }
+                  role: { type: string, enum: [admin, user], description: Rôle dans l'espace rejoint }
+                  outcome: { type: string, enum: [leave, delete_household, last_admin] }
+                  removedIncomes: { type: integer, minimum: 0 }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { description: "wrong_account (session d'un autre compte que l'adresse invitée) ou already_member", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Lien invalide, expiré ou déjà utilisé (invalid_token)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /auth/join:
+    post:
+      operationId: joinHousehold
+      summary: Rejoindre l'espace qui invite, en quittant son espace actuel
+      description: >
+        Mêmes vérifications que l'aperçu, refaites au moment de confirmer. Le compte garde son adresse
+        et son mot de passe, prend le rôle de l'invitation ; ses revenus dans l'espace quitté sont
+        supprimés ; ses autres sessions et ses jetons d'API sont fermés, la session courante continue.
+        Seul membre de son espace : deleteHousehold true obligatoire, l'espace et ses données sont
+        supprimés. Lien à usage unique.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [token]
+              properties:
+                token: { type: string, minLength: 1, maxLength: 200 }
+                deleteHousehold: { type: boolean, description: Confirme la suppression de l'espace quitté quand on en est le seul membre }
+      responses:
+        "200":
+          description: Espace rejoint
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: Démo (demo_mode), content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "wrong_account, already_member, last_admin, ou household_deletion_required (seul membre, deleteHousehold absent)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Lien invalide, expiré ou déjà utilisé (invalid_token)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /users:
+    get:
+      operationId: listUsers
+      summary: Comptes de l'espace de la session (un non-admin ne voit que id et displayName)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                    - $ref: "#/components/schemas/User"
+                    - $ref: "#/components/schemas/UserSummary"
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      operationId: createUser
+      summary: Admin. Ajoute un membre, par invitation ou avec un mot de passe provisoire
+      description: >
+        invitation : SMTP requis ; 202 identique, et un compte invité (pendingEmail) apparaît dans l'espace
+        que l'adresse soit libre ou déjà prise. Seul le mail envoyé diffère : adresse libre, lien pour
+        choisir un mot de passe ; compte actif dans un autre espace, lien pour le rejoindre (voir
+        /auth/join/preview), avec l'avertissement qu'on quitte son espace actuel.
+        temporary_password : chez soi seulement ; 201 avec le mot de passe, rendu une fois. Avec SMTP,
+        une adresse fournie reçoit aussitôt un lien de confirmation (jamais le mot de passe).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [access, email, displayName, role]
+                  properties:
+                    access: { const: invitation }
+                    email: { $ref: "#/components/schemas/Email" }
+                    displayName: { $ref: "#/components/schemas/Name" }
+                    role: { $ref: "#/components/schemas/Role" }
+                - type: object
+                  additionalProperties: false
+                  required: [access, username, displayName, role]
+                  properties:
+                    access: { const: temporary_password }
+                    username: { $ref: "#/components/schemas/Username" }
+                    email: { $ref: "#/components/schemas/Email" }
+                    displayName: { $ref: "#/components/schemas/Name" }
+                    role: { $ref: "#/components/schemas/Role" }
+      responses:
+        "201":
+          description: Compte créé avec mot de passe provisoire
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user, temporaryPassword]
+                properties:
+                  user: { $ref: "#/components/schemas/User" }
+                  temporaryPassword: { type: string }
+        "202": { $ref: "#/components/responses/Accepted" }
+        "403": { description: "Pas admin, ou mode multi (multi_mode)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "mail_disabled, username_taken ou email_taken", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /users/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    patch:
+      operationId: updateUser
+      summary: Admin, comptes de son espace (409 si cela retire le dernier admin actif)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                username: { $ref: "#/components/schemas/Username" }
+                displayName: { $ref: "#/components/schemas/Name" }
+                role: { $ref: "#/components/schemas/Role" }
+                disabled: { type: boolean }
+      responses:
+        "200": { $ref: "#/components/responses/User" }
+        "403": { description: "Pas admin, ou username en mode multi (multi_mode)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { description: "last_admin ou username_taken", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /users/{id}/temporary-password:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    post:
+      operationId: createTemporaryPassword
+      summary: Admin, chez soi. Mot de passe provisoire d'un autre membre ; révoque ses sessions
+      responses:
+        "200":
+          description: Rendu une seule fois
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [temporaryPassword]
+                properties:
+                  temporaryPassword: { type: string }
+        "403": { description: "Pas admin, ou mode multi (multi_mode)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { description: "Son propre compte (own_account)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /household:
+    get:
+      operationId: getHousehold
+      summary: Espace de la session ; l'admin reçoit aussi memberAccess
+      responses:
+        "200": { $ref: "#/components/responses/Household" }
+        "401": { $ref: "#/components/responses/Problem" }
+    patch:
+      operationId: updateHousehold
+      summary: Admin. Devise figée dès qu'un engagement existe ; monthlyLimitCents null retire la limite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                name: { $ref: "#/components/schemas/Name" }
+                currency: { $ref: "#/components/schemas/Currency" }
+                timezone: { type: string }
+                monthlyLimitCents: { $ref: "#/components/schemas/LimitCents" }
+                proEnabled: { type: boolean, description: "Option pro/perso (#105) ; admin seulement" }
+      responses:
+        "200": { $ref: "#/components/responses/Household" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /household/purge:
+    post:
+      operationId: purgeHousehold
+      summary: Admin. Vider les données financières de l'espace (#112)
+      description: >-
+        Supprime abonnements, revenus, révisions, icônes, catégories, moyens de paiement et types de
+        revenu de l'espace. L'espace, ses réglages, ses comptes, ses sessions et ses jetons restent.
+        `confirm` reprend le nom de l'espace, aux espaces de bord et à la forme Unicode près.
+        `password` est le mot de passe de l'admin.
+        Un jeton d'API ne peut pas purger.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [confirm, password]
+              properties:
+                confirm: { type: string, maxLength: 100, description: Nom de l'espace }
+                password: { type: string, maxLength: 200, description: Mot de passe de l'admin connecté }
+      responses:
+        "204": { description: Données financières supprimées }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: "Non-admin (forbidden), jeton d'API (token_forbidden) ou démo (demo_mode)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Mot de passe faux (champ password, code invalid_password) ou confirmation différente du nom de l'espace (champ confirm, code confirmation_mismatch)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+  /references/{kind}:
+    parameters: [{ $ref: "#/components/parameters/Kind" }]
+    get:
+      operationId: listReferences
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Reference" } }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      operationId: createReference
+      requestBody: { $ref: "#/components/requestBodies/Reference" }
+      responses:
+        "201": { $ref: "#/components/responses/Reference" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /references/{kind}/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/Kind" }
+      - { $ref: "#/components/parameters/Id" }
+    patch:
+      operationId: updateReference
+      requestBody: { $ref: "#/components/requestBodies/Reference" }
+      responses:
+        "200": { $ref: "#/components/responses/Reference" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteReference
+      responses:
+        "204": { description: Supprimé }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /commitments:
+    get:
+      operationId: listCommitments
+      parameters: [{ $ref: "#/components/parameters/Status" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Commitment" } }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      operationId: createCommitment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CommitmentCreate" }
+      responses:
+        "201": { $ref: "#/components/responses/Commitment" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /commitments/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      operationId: getCommitment
+      responses:
+        "200": { $ref: "#/components/responses/Commitment" }
+        "404": { $ref: "#/components/responses/Problem" }
+    patch:
+      operationId: updateCommitment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CommitmentUpdate" }
+      responses:
+        "200": { $ref: "#/components/responses/Commitment" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteCommitment
+      summary: Admin. Efface aussi l'historique ; pour arrêter, renseigner endDate
+      responses:
+        "204": { description: Supprimé }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /icon-library:
+    get:
+      operationId: searchIconLibrary
+      summary: Chercher une icône dans la bibliothèque (#81)
+      description: >-
+        Recherche dans la liste figée de dashboard-icons livrée avec le serveur (noms et alias) :
+        la saisie ne part vers aucun tiers. Nom exact d'abord, puis début, puis contenu ; accents,
+        espaces et signes ignorés ; 24 résultats au plus.
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 80 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    maxItems: 24
+                    items:
+                      type: object
+                      required: [name]
+                      properties:
+                        name: { type: string, pattern: "^[a-z0-9-]{1,80}$" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { description: "Bibliothèque désactivée (icon_library_disabled)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /icon-library/{name}/preview:
+    parameters:
+      - name: name
+        in: path
+        required: true
+        description: Nom rendu par GET /icon-library, pris dans la liste figée
+        schema: { type: string }
+    get:
+      operationId: previewIconLibraryImage
+      summary: Aperçu d'une icône de la bibliothèque (#93)
+      description: >-
+        Image de `<KALENDE_ICON_LIBRARY><name>.png`, avec un nom de la liste figée seulement :
+        aucune adresse saisie, aucune autre source, redirections refusées, 10 s et
+        KALENDE_ICON_MAX_BYTES au plus pendant la lecture. PNG ou WebP seulement. Mise en cache par
+        le serveur (24 h, 256 images et 8 Mio au plus) et par le navigateur (1 jour, ETag).
+        Route publique : aucune donnée d'espace, à afficher directement dans une `<img>`.
+      security: []
+      responses:
+        "200":
+          description: Image de l'icône
+          headers:
+            ETag: { schema: { type: string }, description: "Empreinte SHA-256 de l'image, aussi pour If-None-Match" }
+            Cache-Control: { schema: { type: string }, description: "public, max-age=86400" }
+          content:
+            image/png: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+        "304": { description: "If-None-Match égal à l'ETag" }
+        "404": { description: "Nom hors de la liste figée (not_found)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "Bibliothèque désactivée (icon_library_disabled)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "413": { description: "Image plus grande que KALENDE_ICON_MAX_BYTES (icon_too_large)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+        "502": { description: "Téléchargement impossible, image invalide ou redirection (icon_library_unavailable)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+  /commitments/{id}/icon/library:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    put:
+      operationId: setCommitmentIconFromLibrary
+      summary: Choisir l'icône d'un abonnement dans la bibliothèque (#81)
+      description: >-
+        Le serveur télécharge `<KALENDE_ICON_LIBRARY><name>.png` (nom pris dans la liste figée,
+        jamais une adresse), sans redirection, en 10 s et KALENDE_ICON_MAX_BYTES au plus, contrôle
+        un vrai PNG ou WebP et l'enregistre comme une icône envoyée (même lecture). 30 choix par
+        minute et par client.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { type: string, pattern: "^[a-z0-9-]{1,80}$", description: Nom rendu par GET /icon-library }
+      responses:
+        "200": { $ref: "#/components/responses/Commitment" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { description: "Bibliothèque désactivée (icon_library_disabled)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "413": { description: "Image plus grande que KALENDE_ICON_MAX_BYTES (icon_too_large)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Nom hors de la liste (champ name, code unknown_icon)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "429": { $ref: "#/components/responses/Problem" }
+        "502": { description: "Téléchargement impossible ou image invalide (icon_library_unavailable)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+  /commitments/{id}/icon:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      operationId: getCommitmentIcon
+      summary: Icône personnalisée de l'abonnement (#52)
+      description: >
+        Corps binaire de l'image, avec le type détecté à l'envoi, `X-Content-Type-Options: nosniff`,
+        `Content-Security-Policy: default-src 'none'; sandbox` et un `ETag` égal à `iconVersion`.
+        Jeton Bearer obligatoire comme partout : le web la charge par fetch puis l'affiche en URL blob.
+      responses:
+        "200":
+          description: Image
+          headers:
+            ETag: { schema: { type: string } }
+          content:
+            image/png: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+            image/avif: { schema: { type: string, format: binary } }
+        "304": { description: "If-None-Match égal à l'ETag" }
+        "404": { description: "Abonnement inconnu, d'un autre espace, ou sans icône", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+    put:
+      operationId: putCommitmentIcon
+      summary: Envoyer ou remplacer l'icône (tout membre de l'espace)
+      description: >
+        Corps = le fichier brut, `Content-Type` = son type (pas de multipart, pas de base64).
+        Le format est vérifié sur le contenu (signature) et doit correspondre au type déclaré.
+        Taille maximale : KALENDE_ICON_MAX_BYTES (1 048 576 octets par défaut).
+      requestBody:
+        required: true
+        content:
+          image/png: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+          image/avif: { schema: { type: string, format: binary } }
+      responses:
+        "200": { $ref: "#/components/responses/Commitment" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "413": { description: "Trop lourd (code icon_too_large)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "415": { description: "Type déclaré non accepté, dont image/svg+xml (code unsupported_icon_type)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { description: "Contenu vide, illisible ou différent du type déclaré (code invalid_icon)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+    delete:
+      operationId: deleteCommitmentIcon
+      summary: Retirer l'icône (tout membre de l'espace)
+      responses:
+        "200": { $ref: "#/components/responses/Commitment" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /incomes:
+    get:
+      operationId: listIncomes
+      parameters: [{ $ref: "#/components/parameters/Status" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Income" } }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      operationId: createIncome
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IncomeCreate" }
+      responses:
+        "201": { $ref: "#/components/responses/Income" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /incomes/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      operationId: getIncome
+      responses:
+        "200": { $ref: "#/components/responses/Income" }
+        "404": { $ref: "#/components/responses/Problem" }
+    patch:
+      operationId: updateIncome
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IncomeUpdate" }
+      responses:
+        "200": { $ref: "#/components/responses/Income" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteIncome
+      summary: Admin. Efface aussi l'historique ; pour arrêter, renseigner endDate
+      responses:
+        "204": { description: Supprimé }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /entries/{id}/revisions:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    post:
+      operationId: createRevision
+      summary: Nouveau prix, avec ou sans nouvelle périodicité, à partir d'une date (engagement ou revenu)
+      requestBody: { $ref: "#/components/requestBodies/Revision" }
+      responses:
+        "201": { $ref: "#/components/responses/Revision" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /entries/{id}/revisions/{revisionId}:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+      - { name: revisionId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      operationId: replaceRevision
+      summary: Corriger une erreur de saisie ; schedule omis = périodicité héritée
+      requestBody: { $ref: "#/components/requestBodies/Revision" }
+      responses:
+        "200": { $ref: "#/components/responses/Revision" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteRevision
+      summary: Admin. La première révision ne se supprime pas
+      responses:
+        "204": { description: Supprimée }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /occurrences:
+    get:
+      operationId: listOccurrences
+      summary: Échéances d'une période, bornes incluses, 731 jours au plus
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+        - { name: direction, in: query, schema: { $ref: "#/components/schemas/Direction" } }
+      responses:
+        "200":
+          description: Triées par date
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Occurrence" } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /currencies:
+    get:
+      operationId: listCurrencies
+      summary: Devises utilisables pour un abonnement ou un revenu (#82)
+      description: >-
+        La devise de l'espace, et toute devise ISO 4217 à 2 décimales dont le taux est connu (base EUR,
+        mis à jour par le serveur depuis KALENDE_RATES_URL). Sans taux : seule la devise de l'espace.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [householdCurrency, currencies]
+                properties:
+                  householdCurrency: { $ref: "#/components/schemas/Currency" }
+                  currencies:
+                    type: array
+                    items:
+                      type: object
+                      required: [code, rateDate]
+                      properties:
+                        code: { $ref: "#/components/schemas/Currency" }
+                        rateDate: { type: [string, "null"], format: date, description: "Date du taux ; null pour la devise de l'espace" }
+        "401": { $ref: "#/components/responses/Problem" }
+  /notifications/webhook:
+    get:
+      operationId: webhook
+      summary: Lire le webhook de l'espace
+      description: Session administrateur uniquement. Jetons et mode démo refusés.
+      responses:
+        "200":
+          description: Configuration ou null si absente
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - { $ref: "#/components/schemas/WebhookConfig" }
+                  - { type: "null" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+    put:
+      operationId: saveWebhook
+      summary: Enregistrer le webhook de l'espace
+      description: URL HTTPS sur le port 443, sans identifiants ni fragment. Destination vérifiée avant enregistrement et avant chaque envoi. Le secret omis est conservé, null le retire.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebhookInput" }
+      responses:
+        "200":
+          description: Configuration enregistrée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WebhookConfig" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteWebhook
+      summary: Retirer le webhook de l'espace
+      responses:
+        "204": { description: Configuration retirée ou déjà absente }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+  /notifications/webhook/test:
+    post:
+      operationId: testWebhook
+      summary: Envoyer une notification de test
+      description: Trois appels par minute glissante et par espace. Fonctionne aussi si la configuration est inactive.
+      responses:
+        "200":
+          description: Résultat de l’appel HTTPS. status vaut null si aucun code n’a été obtenu.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, status, durationMs]
+                properties:
+                  ok: { type: boolean }
+                  status: { type: [integer, "null"] }
+                  durationMs: { type: integer, minimum: 0 }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+  /stats/monthly:
+    get:
+      operationId: getMonthlyStats
+      summary: Totaux par mois et dépassement de la limite, 60 mois au plus
+      parameters:
+        - { name: from, in: query, required: true, schema: { $ref: "#/components/schemas/Month" } }
+        - { name: to, in: query, required: true, schema: { $ref: "#/components/schemas/Month" } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/MonthTotal" } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /export/entries.csv:
+    get:
+      operationId: exportEntriesCsv
+      summary: Export CSV des abonnements et revenus de l'espace (#100)
+      description: >-
+        Espace de la session seulement. UTF-8 avec BOM, fins de ligne CRLF, chaque cellule entre guillemets ;
+        en-têtes et mots dans la langue du compte. Une cellule qui commencerait par = + - @, une tabulation ou un
+        retour chariot est précédée d'une apostrophe (aucune formule exécutée par un tableur). Colonnes : type,
+        nom, montant en vigueur, devise, périodicité, intervalle, date de référence, prochaine échéance, état,
+        date de fin, catégorie, moyen de paiement, type de revenu, bénéficiaire, notes.
+      parameters:
+        - name: separator
+          in: query
+          schema: { enum: [semicolon, comma], default: semicolon }
+          description: "semicolon : « ; » et virgule décimale (tableurs en français) ; comma : « , » et point décimal"
+      responses:
+        "200":
+          description: Fichier CSV, en pièce jointe (kalende-AAAA-MM-JJ.csv)
+          content:
+            text/csv:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /auth/tokens:
+    get:
+      operationId: listApiTokens
+      summary: Mes jetons personnels (#67), sans leur valeur
+      responses:
+        "200":
+          description: OK
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ApiToken" } } } }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: "Requête faite avec un jeton (token_forbidden) : les jetons se gèrent avec une session", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+    post:
+      operationId: createApiToken
+      summary: Créer un jeton personnel ; sa valeur n'est rendue qu'ici, une seule fois
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, scope]
+              properties:
+                name: { $ref: "#/components/schemas/Name" }
+                scope: { enum: [read, write], description: "read : GET seulement ; write : lecture et écriture des données de l'espace" }
+                expiresAt: { type: [string, "null"], format: date-time, description: "Facultatif ; dans le futur (422 in_the_past sinon)" }
+      responses:
+        "201":
+          description: Jeton créé
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiToken"
+                  - type: object
+                    required: [token]
+                    properties:
+                      token: { type: string, pattern: "^kal_[A-Za-z0-9_-]{43}$", description: "Valeur du jeton, montrée une seule fois ; seule son empreinte est gardée" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: "token_forbidden (avec un jeton) ou demo_mode", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "409": { description: "20 jetons au plus par compte (limit_reached, champ tokens)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /auth/tokens/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    delete:
+      operationId: revokeApiToken
+      summary: Révoquer un de mes jetons ; il cesse aussitôt
+      responses:
+        "204": { description: Révoqué }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { description: "Requête faite avec un jeton (token_forbidden)", content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+  /stats/annual:
+    get:
+      operationId: getAnnualStats
+      summary: Totaux de l'année civile, par catégorie et par mois, et année précédente (#15)
+      description: >-
+        Échéances de l'année, futures comprises (estimation annuelle, datée par computedOn), converties dans
+        la devise de l'espace au dernier taux connu. Sans filtre, le total annuel égale la somme des 12 mois
+        de /stats/monthly. Le filtre s'applique à tous les agrégats, y compris ceux de l'année précédente,
+        ainsi qu'aux indicateurs de conversion de l'année demandée. Dans byScope, le périmètre exclu vaut zéro.
+      parameters:
+        - { name: year, in: query, required: true, schema: { type: string, pattern: "^[0-9]{4}$" }, description: "Année, de 1970 à 2200 (422 out_of_range sinon)" }
+        - name: scope
+          in: query
+          schema: { type: string, enum: [personal, professional] }
+          description: "Périmètre facultatif. Omettre pour l'espace entier. Exige l'option pro/perso de l'espace."
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [year, computedOn, currency, expenseCents, incomeCents, byCategory, byMonth, previousYear, approximate, expenseApproximate, incomeApproximate, rateDate, missingRates]
+                properties:
+                  year: { type: integer }
+                  computedOn: { type: string, format: date, description: Date du jour dans le fuseau de l'espace }
+                  currency: { $ref: "#/components/schemas/Currency" }
+                  expenseCents: { type: integer }
+                  incomeCents: { type: integer }
+                  byCategory:
+                    type: array
+                    items:
+                      type: object
+                      required: [categoryId, expenseCents]
+                      properties:
+                        categoryId: { type: [string, "null"], format: uuid, description: "null : abonnements sans catégorie" }
+                        expenseCents: { type: integer }
+                    description: Dépenses par catégorie, les plus grosses d'abord
+                  byMonth:
+                    type: array
+                    minItems: 12
+                    maxItems: 12
+                    description: Évolution dans l'année, pour le périmètre demandé ou l'espace entier
+                    items:
+                      type: object
+                      required: [month, expenseCents, incomeCents]
+                      properties:
+                        month: { $ref: "#/components/schemas/Month" }
+                        expenseCents: { type: integer }
+                        incomeCents: { type: integer }
+                  previousYear:
+                    type: object
+                    required: [year, expenseCents, incomeCents]
+                    description: Totaux de l'année précédente, pour l'évolution d'une année sur l'autre
+                    properties:
+                      year: { type: integer }
+                      expenseCents: { type: integer }
+                      incomeCents: { type: integer }
+                  approximate: { type: boolean }
+                  expenseApproximate: { type: boolean }
+                  incomeApproximate: { type: boolean }
+                  rateDate: { type: [string, "null"], format: date }
+                  missingRates: { type: boolean }
+                  byScope: { $ref: "#/components/schemas/ScopeTotals" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422":
+          description: "Année ou périmètre invalide, ou filtre demandé alors que l'option pro/perso est désactivée (validation_failed, champ scope, code scope_disabled)."
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Kind:
+      name: kind
+      in: path
+      required: true
+      schema: { enum: [categories, payment-methods, income-types] }
+    Status: { name: status, in: query, schema: { $ref: "#/components/schemas/Status" } }
+  requestBodies:
+    Reference:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [name]
+            properties:
+              name: { $ref: "#/components/schemas/Name" }
+    Revision:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RevisionInput" }
+  responses:
+    Accepted:
+      description: Demande prise en compte ; un mail part si la situation le prévoit
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status: { const: accepted }
+    Problem:
+      description: Erreur (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Session:
+      description: Session ouverte
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [token, expiresAt, user]
+            properties:
+              token: { type: string }
+              expiresAt: { type: string, format: date-time }
+              user: { $ref: "#/components/schemas/User" }
+    User:
+      description: Compte
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/User" }
+    Household:
+      description: Espace
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Household" }
+    Reference:
+      description: Référence
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Reference" }
+    Commitment:
+      description: Engagement
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Commitment" }
+    Income:
+      description: Revenu
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Income" }
+    Revision:
+      description: Révision
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Revision" }
+  schemas:
+    WebhookEvents:
+      type: object
+      additionalProperties: false
+      required: [dueSoon, limitExceeded]
+      properties:
+        dueSoon: { type: boolean }
+        limitExceeded: { type: boolean }
+    WebhookInput:
+      type: object
+      additionalProperties: false
+      required: [url, active, events]
+      properties:
+        url: { type: string, format: uri, maxLength: 2048 }
+        active: { type: boolean }
+        events: { $ref: "#/components/schemas/WebhookEvents" }
+        secret: { type: [string, "null"], minLength: 1, maxLength: 512, writeOnly: true }
+    WebhookConfig:
+      type: object
+      required: [url, active, events, hasSecret, lastStatus]
+      properties:
+        url: { type: string, format: uri }
+        active: { type: boolean }
+        events: { $ref: "#/components/schemas/WebhookEvents" }
+        hasSecret: { type: boolean }
+        lastStatus:
+          type: [object, "null"]
+          required: [at, ok, code]
+          properties:
+            at: { type: string, format: date-time }
+            ok: { type: boolean }
+            code: { type: [integer, "null"] }
+    Name: { type: string, minLength: 1, maxLength: 100 }
+    Email:
+      type: string
+      format: email
+      maxLength: 254
+      description: Espaces de début et de fin retirés ; unique sur l'instance, sans tenir compte de la casse
+    Password: { type: string, minLength: 12, maxLength: 200 }
+    Username:
+      type: string
+      pattern: "^[A-Za-z0-9._-]{3,50}$"
+      description: Unique sur l'instance, sans tenir compte de la casse
+    Role: { enum: [admin, user] }
+    Direction: { enum: [expense, income] }
+    Status: { enum: [active, ended] }
+    Currency:
+      type: string
+      pattern: "^[A-Z]{3}$"
+      description: ISO 4217 à 2 décimales ; tout autre code est refusé (422 unsupported_currency)
+      examples: [EUR]
+    LimitCents: { type: [integer, "null"], minimum: 0, maximum: 1000000000000 }
+    BeneficiaryName: { type: [string, "null"], minLength: 1, maxLength: 100 }
+    Month: { type: string, pattern: "^[0-9]{4}-(0[1-9]|1[0-2])$" }
+    AmountCents: { type: integer, minimum: 0, maximum: 1000000000000 }
+    OptionalId: { type: [string, "null"], format: uuid }
+    OptionalDate: { type: [string, "null"], format: date }
+    Notes: { type: [string, "null"], maxLength: 2000 }
+    User:
+      type: object
+      required: [id, username, email, emailVerified, pendingEmail, displayName, role, disabled, passwordSet, mustChangePassword, locale]
+      properties:
+        id: { type: string, format: uuid }
+        username: { anyOf: [{ $ref: "#/components/schemas/Username" }, { type: "null" }], description: null en mode multi }
+        email: { anyOf: [{ $ref: "#/components/schemas/Email" }, { type: "null" }] }
+        emailVerified: { type: boolean }
+        pendingEmail: { anyOf: [{ $ref: "#/components/schemas/Email" }, { type: "null" }], description: Nouvelle adresse pas encore confirmée }
+        displayName: { $ref: "#/components/schemas/Name" }
+        role: { $ref: "#/components/schemas/Role" }
+        disabled: { type: boolean }
+        passwordSet: { type: boolean, description: Faux pour un invité qui n'a pas encore choisi son mot de passe }
+        mustChangePassword: { type: boolean }
+        locale: { anyOf: [{ $ref: "#/components/schemas/Locale" }, { type: "null" }], description: "Langue des mails et des listes préremplies (#83) ; null : jamais choisie, français" }
+    Locale:
+      type: string
+      enum: [fr, en]
+      description: "Langue (#83). Un nouveau membre reçoit celle de l'admin qui l'ajoute ; un nouvel espace reçoit les listes préremplies de cette langue."
+    UserSummary:
+      type: object
+      required: [id, displayName]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { $ref: "#/components/schemas/Name" }
+    Household:
+      type: object
+      required: [name, currency, timezone, monthlyLimitCents, proEnabled]
+      properties:
+        name: { $ref: "#/components/schemas/Name" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        timezone: { type: string }
+        monthlyLimitCents: { $ref: "#/components/schemas/LimitCents" }
+        proEnabled: { type: boolean, description: "Option pro/perso (#105) ; désactivée par défaut" }
+        memberAccess:
+          type: array
+          description: Admin seulement ; façons d'ajouter un membre sur cette instance
+          items: { enum: [invitation, temporary_password] }
+    Reference:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string, format: uuid }
+        name: { $ref: "#/components/schemas/Name" }
+    Schedule:
+      type: object
+      additionalProperties: false
+      required: [cycleUnit, cycleInterval, anchorDate]
+      properties:
+        cycleUnit: { enum: [week, month, year] }
+        cycleInterval: { type: integer, minimum: 1, maximum: 120 }
+        anchorDate: { type: string, format: date }
+    RevisionInput:
+      type: object
+      additionalProperties: false
+      required: [effectiveFrom, amountCents]
+      properties:
+        effectiveFrom: { type: string, format: date }
+        amountCents: { $ref: "#/components/schemas/AmountCents" }
+        schedule:
+          description: Absente = la périodicité précédente reste en vigueur
+          anyOf:
+            - $ref: "#/components/schemas/Schedule"
+            - type: "null"
+    Revision:
+      type: object
+      required: [id, effectiveFrom, amountCents, schedule]
+      properties:
+        id: { type: string, format: uuid }
+        effectiveFrom: { type: string, format: date }
+        amountCents: { $ref: "#/components/schemas/AmountCents" }
+        schedule:
+          anyOf:
+            - $ref: "#/components/schemas/Schedule"
+            - type: "null"
+    FirstRevision:
+      type: object
+      additionalProperties: false
+      required: [amountCents, schedule]
+      description: effectiveFrom vaut schedule.anchorDate
+      properties:
+        amountCents: { $ref: "#/components/schemas/AmountCents" }
+        schedule: { $ref: "#/components/schemas/Schedule" }
+    CommitmentCreate:
+      type: object
+      additionalProperties: false
+      required: [name, billing]
+      properties:
+        name: { $ref: "#/components/schemas/Name" }
+        currency: { $ref: "#/components/schemas/Currency", description: "Devise de l'entrée (#82) ; défaut : celle de l'espace. Autre devise : taux connu requis (422 no_exchange_rate)." }
+        categoryId: { $ref: "#/components/schemas/OptionalId" }
+        paymentMethodId: { $ref: "#/components/schemas/OptionalId" }
+        endDate: { $ref: "#/components/schemas/OptionalDate" }
+        notes: { $ref: "#/components/schemas/Notes" }
+        professional: { type: boolean, description: "Marqué pro (#105) ; faux par défaut" }
+        billing: { $ref: "#/components/schemas/FirstRevision" }
+    CommitmentUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: { $ref: "#/components/schemas/Name" }
+        currency: { $ref: "#/components/schemas/Currency", description: "Devise de l'entrée (#82) ; défaut : celle de l'espace. Autre devise : taux connu requis (422 no_exchange_rate)." }
+        categoryId: { $ref: "#/components/schemas/OptionalId" }
+        paymentMethodId: { $ref: "#/components/schemas/OptionalId" }
+        endDate: { $ref: "#/components/schemas/OptionalDate" }
+        notes: { $ref: "#/components/schemas/Notes" }
+        professional: { type: boolean, description: "Marqué pro (#105) ; faux par défaut" }
+    IncomeCreate:
+      type: object
+      additionalProperties: false
+      required: [name, incomeTypeId, billing]
+      oneOf:
+        - required: [userId]
+        - required: [beneficiaryName]
+      properties:
+        name: { $ref: "#/components/schemas/Name" }
+        currency: { $ref: "#/components/schemas/Currency", description: "Devise de l'entrée (#82) ; défaut : celle de l'espace. Autre devise : taux connu requis (422 no_exchange_rate)." }
+        userId: { type: string, format: uuid }
+        beneficiaryName: { $ref: "#/components/schemas/Name" }
+        incomeTypeId: { type: string, format: uuid }
+        endDate: { $ref: "#/components/schemas/OptionalDate" }
+        notes: { $ref: "#/components/schemas/Notes" }
+        professional: { type: boolean, description: "Marqué pro (#105) ; faux par défaut" }
+        billing: { $ref: "#/components/schemas/FirstRevision" }
+    IncomeUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: userId ou beneficiaryName, pas les deux ; en fournir un efface l'autre
+      not:
+        required: [userId, beneficiaryName]
+      properties:
+        name: { $ref: "#/components/schemas/Name" }
+        currency: { $ref: "#/components/schemas/Currency", description: "Devise de l'entrée (#82) ; défaut : celle de l'espace. Autre devise : taux connu requis (422 no_exchange_rate)." }
+        userId: { type: string, format: uuid }
+        beneficiaryName: { $ref: "#/components/schemas/Name" }
+        incomeTypeId: { type: string, format: uuid }
+        endDate: { $ref: "#/components/schemas/OptionalDate" }
+        notes: { $ref: "#/components/schemas/Notes" }
+        professional: { type: boolean, description: "Marqué pro (#105) ; faux par défaut" }
+    EntryBase:
+      type: object
+      required: [id, name, currency, status, endDate, schedule, nextOccurrence, revisions]
+      properties:
+        id: { type: string, format: uuid }
+        name: { $ref: "#/components/schemas/Name" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        status: { $ref: "#/components/schemas/Status" }
+        endDate: { $ref: "#/components/schemas/OptionalDate" }
+        notes: { $ref: "#/components/schemas/Notes" }
+        professional: { type: boolean, description: "Marqué pro (#105) ; faux par défaut" }
+        schedule:
+          description: Périodicité en vigueur aujourd'hui (la première si elle est à venir)
+          allOf:
+            - $ref: "#/components/schemas/Schedule"
+        nextOccurrence:
+          anyOf:
+            - type: object
+              required: [date, amountCents]
+              properties:
+                date: { type: string, format: date }
+                amountCents: { $ref: "#/components/schemas/AmountCents" }
+            - type: "null"
+        revisions:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Revision" }
+    Commitment:
+      allOf:
+        - $ref: "#/components/schemas/EntryBase"
+        - type: object
+          required: [categoryId, paymentMethodId, iconVersion]
+          properties:
+            categoryId: { $ref: "#/components/schemas/OptionalId" }
+            paymentMethodId: { $ref: "#/components/schemas/OptionalId" }
+            iconVersion:
+              type: [string, "null"]
+              description: Empreinte de l'icône personnalisée (change quand l'image change) ; null sans icône
+    Income:
+      allOf:
+        - $ref: "#/components/schemas/EntryBase"
+        - type: object
+          required: [userId, beneficiaryName, incomeTypeId]
+          description: Exactement un de userId ou beneficiaryName est non nul
+          properties:
+            userId: { $ref: "#/components/schemas/OptionalId" }
+            beneficiaryName: { $ref: "#/components/schemas/BeneficiaryName" }
+            incomeTypeId: { type: string, format: uuid }
+    Occurrence:
+      type: object
+      required: [entryId, direction, name, date, amountCents, currency]
+      properties:
+        entryId: { type: string, format: uuid }
+        direction: { $ref: "#/components/schemas/Direction" }
+        name: { $ref: "#/components/schemas/Name" }
+        date: { type: string, format: date }
+        amountCents: { $ref: "#/components/schemas/AmountCents" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        householdAmountCents:
+          type: [integer, "null"]
+          description: "Montant dans la devise de l'espace, au dernier taux connu (#82) ; égal à amountCents dans la même devise ; null sans taux"
+        categoryId: { $ref: "#/components/schemas/OptionalId" }
+        userId: { $ref: "#/components/schemas/OptionalId" }
+        beneficiaryName: { $ref: "#/components/schemas/BeneficiaryName" }
+        professional: { type: boolean, description: "Marqué pro (#105) ; faux par défaut" }
+    ScopeTotals:
+      type: object
+      description: Totaux séparés (#105), présents seulement si l'option pro/perso de l'espace est active
+      required: [personal, professional]
+      properties:
+        personal:
+          type: object
+          required: [expenseCents, incomeCents]
+          properties:
+            expenseCents: { type: integer }
+            incomeCents: { type: integer }
+        professional:
+          type: object
+          required: [expenseCents, incomeCents]
+          properties:
+            expenseCents: { type: integer }
+            incomeCents: { type: integer }
+    MonthTotal:
+      type: object
+      required: [month, currency, expenseCents, incomeCents, limitCents, overLimit, approximate, rateDate, missingRates]
+      description: Totaux dans la devise de l'espace ; les montants d'une autre devise sont convertis au dernier taux connu (#82)
+      properties:
+        month: { $ref: "#/components/schemas/Month" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        expenseCents: { type: integer }
+        incomeCents: { type: integer }
+        limitCents: { $ref: "#/components/schemas/LimitCents" }
+        overLimit: { type: boolean, description: "expenseCents strictement supérieur à limitCents ; avec l'option pro/perso, seules les dépenses perso comptent (#105)" }
+        approximate: { type: boolean, description: "Au moins un montant converti depuis une autre devise" }
+        expenseApproximate: { type: boolean, description: "expenseCents contient une conversion : « ≈ » sur ce total (#88)" }
+        incomeApproximate: { type: boolean, description: "incomeCents contient une conversion : « ≈ » sur ce total (#88)" }
+        rateDate: { type: [string, "null"], format: date, description: "Date du plus ancien taux utilisé ; null sans conversion" }
+        missingRates: { type: boolean, description: "Au moins une échéance sans taux, absente des totaux" }
+        byScope: { $ref: "#/components/schemas/ScopeTotals" }
+    ApiToken:
+      type: object
+      required: [id, name, scope, createdAt, expiresAt, lastUsedAt]
+      description: Jeton personnel (#67), sans sa valeur
+      properties:
+        id: { type: string, format: uuid }
+        name: { $ref: "#/components/schemas/Name" }
+        scope: { enum: [read, write] }
+        createdAt: { type: string, format: date-time }
+        expiresAt: { type: [string, "null"], format: date-time }
+        lastUsedAt: { type: [string, "null"], format: date-time, description: "Noté au plus toutes les 5 minutes" }
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        requestId: { type: string, pattern: "^[0-9a-f]{16}$", description: "Identifiant de la requête, égal à l'en-tête X-Request-Id (#56) ; à afficher dans le message d'erreur pour un signalement" }
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        code: { type: string, examples: [validation_failed, invalid_credentials, email_not_verified, invalid_code, invalid_token, signup_closed, setup_unavailable, invalid_setup_code, password_change_required, multi_mode, username_taken, email_taken, email_required, mail_disabled, no_email, already_verified, own_account, icon_too_large, unsupported_icon_type, invalid_icon, rate_limited, last_admin, wrong_account, already_member, household_deletion_required, in_use, unsupported_currency, demo_mode, token_forbidden, token_read_only, password_required, invalid_password, too_many_attempts, limit_reached, icon_library_unavailable, icon_library_disabled, no_exchange_rate, before_first_revision, anchor_before_effective, schedule_required, invalid_first_revision, duplicate_effective_date, first_revision, confirmation_mismatch, unauthorized, forbidden, not_found, name_taken, currency_locked, invalid_current_password] }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, code, message]
+            properties:
+              field: { type: string }
+              code:
+                type: string
+                description: >-
+                  Code stable du champ, à traduire côté client (#83). Mot-clé du schéma (required, type,
+                  format, minLength, maxLength, minimum, maximum, pattern, enum, additionalProperties…)
+                  ou règle de l'API (unknown_reference, unknown_timezone, unsupported_currency,
+                  before_from, range_too_long, in_the_past, out_of_range, limit_reached, password_required, invalid_password, no_exchange_rate, unknown_icon, same_as_temporary_password, invalid_current_password, scope_disabled,
+                  before_first_revision, anchor_before_effective, schedule_required, invalid_first_revision).
+                examples: [required, maxLength, unknown_reference, range_too_long]
+              message: { type: string, description: "Texte français d'appoint ; peut changer, ne pas l'analyser." }
+              params:
+                type: object
+                description: Valeurs utiles au texte, jamais une valeur envoyée (limit, format, unit).
+                additionalProperties: { oneOf: [{ type: string }, { type: number }] }

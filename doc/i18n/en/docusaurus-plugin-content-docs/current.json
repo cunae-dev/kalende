@@ -1,0 +1,14 @@
+{
+  "sidebar.doc.category.Utiliser Kalende": {
+    "message": "Using Kalende",
+    "description": "The label for category Utiliser Kalende in sidebar doc"
+  },
+  "sidebar.doc.category.Auto-hébergement": {
+    "message": "Self-hosting",
+    "description": "The label for category Auto-hébergement in sidebar doc"
+  },
+  "sidebar.doc.category.Développeurs": {
+    "message": "Developers",
+    "description": "The label for category Développeurs in sidebar doc"
+  }
+}

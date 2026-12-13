@@ -1,0 +1,18 @@
+{
+  "title": {
+    "message": "Kalende",
+    "description": "The title in the navbar"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  },
+  "item.label.Utiliser": {
+    "message": "Use",
+    "description": "Navbar item with label Utiliser"
+  },
+  "item.label.Auto-hébergement": {
+    "message": "Self-hosting",
+    "description": "Navbar item with label Auto-hébergement"
+  }
+}

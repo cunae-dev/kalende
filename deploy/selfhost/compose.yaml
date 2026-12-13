@@ -1,0 +1,54 @@
+# Kalende auto-hébergé : l'application et sa base PostgreSQL. Guide : doc.kalende.fr, page Installation.
+# Les valeurs viennent du fichier .env placé à côté (modèle : .env.example), jamais versionné.
+services:
+  kalende:
+    image: ${KALENDE_IMAGE:?définir KALENDE_IMAGE dans .env}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://kalende:${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}@db:5432/kalende
+      # standalone (un seul espace, défaut) ou multi (plusieurs espaces). Noté en base au premier démarrage.
+      KALENDE_MODE: ${KALENDE_MODE:-standalone}
+      # multi seulement : open pour l'inscription publique (demande SMTP).
+      KALENDE_SIGNUP: ${KALENDE_SIGNUP:-closed}
+      KALENDE_SETUP_CODE: ${KALENDE_SETUP_CODE:-}
+      # Mails, facultatifs : laisser SMTP_HOST vide pour s'en passer.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-starttls}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      KALENDE_PUBLIC_URL: ${KALENDE_PUBLIC_URL:-}
+      KALENDE_SECRET: ${KALENDE_SECRET:-}
+      KALENDE_WEBHOOK_ALLOW_PRIVATE: ${KALENDE_WEBHOOK_ALLOW_PRIVATE:-off}
+      # Derrière un proxy HTTPS, et pour l'app mobile.
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      KALENDE_ICON_MAX_BYTES: ${KALENDE_ICON_MAX_BYTES:-}
+      KALENDE_RATES_URL: ${KALENDE_RATES_URL:-}
+      KALENDE_ICON_LIBRARY: ${KALENDE_ICON_LIBRARY:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kalende
+      POSTGRES_DB: kalende
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # -h 127.0.0.1 : pendant sa première initialisation, la base ne répond pas encore par le réseau ;
+      # sans cela, elle serait déclarée prête trop tôt.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kalende -d kalende"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

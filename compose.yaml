@@ -1,0 +1,20 @@
+# Développement seulement : la base PostgreSQL. L'API et le web se lancent avec npm.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: kalende
+      POSTGRES_DB: kalende
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kalende -d kalende"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.svelte-kit/
+coverage/
+.env
+.env.*
+!.env.example
+.npm/
+.sonar/
+sbom.cdx.json
+
+# Doc (Docusaurus)
+.docusaurus/

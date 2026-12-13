@@ -1,0 +1,14 @@
+# Publication du code sur GitHub (#89, #132) : l'export se fait par « git archive », qui laisse de côté
+# les chemins marqués export-ignore. Ne partent pas ce qui ne sert qu'à notre CI ou à notre infra.
+# api/test/publication.test.ts vérifie ces règles et le contenu de tout ce qui part.
+
+# CI GitLab : adresses de nos services d'analyse et de nos registres.
+.gitlab-ci.yml export-ignore
+# Analyse SonarQube : lue par le seul job de notre CI.
+sonar-project.properties export-ignore
+# Notes sur nos jobs de CI.
+ci/LISEZMOI.md export-ignore
+# Fusion des inventaires (SBOM) pour notre Dependency-Track : rien à faire hors de notre CI.
+ci/merge-sbom.mjs export-ignore
+# Notes de vérification internes (dates, environnements d'essai).
+docs/verifications export-ignore

@@ -1,0 +1,149 @@
+Logos des fournisseurs (logos.ts)
+=================================
+
+Source : Simple Icons 16.39.0 (https://github.com/simple-icons/simple-icons), paquet npm
+« simple-icons », dossier icons/. Seuls les tracés listés ci-dessous sont copiés ; ce n'est pas
+une dépendance du projet.
+
+Licence : CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), licence du
+projet Simple Icons. Sa base ne déclare aucune autre licence pour les tracés ci-dessous
+(vérifié sur la version 16.39.0 : les tracés sous une autre licence, comme GitHub Copilot
+en MIT, ne sont pas repris).
+
+Marques : les noms et logos restent la propriété de leurs titulaires. La licence CC0 ne donne
+aucun droit sur les marques. Ils servent seulement à reconnaître un abonnement, sans lien ni
+approbation des titulaires. Simple Icons ne propose pas certaines marques (Disney+, Microsoft,
+Adobe, OpenAI, Amazon, Canva, Slack…) : elles gardent la pastille avec l'initiale.
+
+Tracés (131) :
+- 1password.svg (1Password), pour « 1Password » — origine indiquée par Simple Icons : https://1password.com/press
+- adguard.svg (AdGuard), pour « AdGuard » — origine indiquée par Simple Icons : https://adguard.com/en/media-materials.html
+- airtable.svg (Airtable), pour « Airtable » — origine indiquée par Simple Icons : https://airtable.com/newsroom
+- apple.svg (Apple), pour « Apple One » — origine indiquée par Simple Icons : https://www.apple.com
+- applearcade.svg (Apple Arcade), pour « Apple Arcade » — origine indiquée par Simple Icons : https://www.apple.com/apple-arcade
+- applemusic.svg (Apple Music), pour « Apple Music » — origine indiquée par Simple Icons : https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html#apple-music-icon
+- appletv.svg (Apple TV), pour « Apple TV+ » — origine indiquée par Simple Icons : https://en.wikipedia.org/wiki/File:Apple_TV_(logo).svg
+- asana.svg (Asana), pour « Asana » — origine indiquée par Simple Icons : https://asana.com/brand
+- audible.svg (Audible), pour « Audible » — origine indiquée par Simple Icons : https://commons.wikimedia.org/wiki/File:Audible_logo.svg
+- avast.svg (Avast), pour « Avast » — origine indiquée par Simple Icons : https://press.avast.com/media-materials#logos-and-brand-guidelines
+- backblaze.svg (Backblaze), pour « Backblaze » — origine indiquée par Simple Icons : https://www.backblaze.com/company/news.html
+- battledotnet.svg (Battle.net), pour « Battle.net » — origine indiquée par Simple Icons : https://battle.net
+- bitdefender.svg (Bitdefender), pour « Bitdefender » — origine indiquée par Simple Icons : https://brand.bitdefender.com
+- bitwarden.svg (Bitwarden), pour « Bitwarden » — origine indiquée par Simple Icons : https://bitwarden.com/brand
+- calendly.svg (Calendly), pour « Calendly » — origine indiquée par Simple Icons : https://calendly.com/newsroom
+- claude.svg (Claude), pour « Claude » — origine indiquée par Simple Icons : https://claude.ai
+- clickup.svg (ClickUp), pour « ClickUp » — origine indiquée par Simple Icons : https://clickup.com/brand
+- cloudflare.svg (Cloudflare), pour « Cloudflare » — origine indiquée par Simple Icons : https://www.cloudflare.com/logo/
+- coursera.svg (Coursera), pour « Coursera » — origine indiquée par Simple Icons : https://about.coursera.org/press
+- crunchyroll.svg (Crunchyroll), pour « Crunchyroll » — origine indiquée par Simple Icons : https://www.crunchyroll.com
+- cursor.svg (Cursor), pour « Cursor » — origine indiquée par Simple Icons : https://cursor.com/brand
+- dashlane.svg (Dashlane), pour « Dashlane » — origine indiquée par Simple Icons : https://brandfolder.com/dashlane/brandkitpartners
+- dazn.svg (DAZN), pour « DAZN » — origine indiquée par Simple Icons : https://media.dazn.com/en/assets/
+- deepl.svg (DeepL), pour « DeepL » — origine indiquée par Simple Icons : https://www.deepl.com/press.html
+- deezer.svg (Deezer), pour « Deezer » — origine indiquée par Simple Icons : https://deezerbrand.com/document/37#/-/logo
+- deliveroo.svg (Deliveroo), pour « Deliveroo » — origine indiquée par Simple Icons : https://deliveroo.com
+- digitalocean.svg (DigitalOcean), pour « DigitalOcean » — origine indiquée par Simple Icons : https://www.digitalocean.com/press/
+- discord.svg (Discord), pour « Discord Nitro » — origine indiquée par Simple Icons : https://discord.com/branding
+- dropbox.svg (Dropbox), pour « Dropbox » — origine indiquée par Simple Icons : https://www.dropbox.com/branding
+- duolingo.svg (Duolingo), pour « Duolingo » — origine indiquée par Simple Icons : https://design.duolingo.com
+- ea.svg (EA), pour « EA Play » — origine indiquée par Simple Icons : https://www.ea.com
+- elevenlabs.svg (ElevenLabs), pour « ElevenLabs » — origine indiquée par Simple Icons : https://elevenlabs.io/brand
+- evernote.svg (Evernote), pour « Evernote » — origine indiquée par Simple Icons : https://evernote.com/about-us
+- expressvpn.svg (ExpressVPN), pour « ExpressVPN » — origine indiquée par Simple Icons : https://www.expressvpn.com/press
+- figma.svg (Figma), pour « Figma » — origine indiquée par Simple Icons : https://www.figma.com/using-the-figma-brand/
+- fitbit.svg (Fitbit), pour « Fitbit Premium » — origine indiquée par Simple Icons : https://www.fitbit.com/uk/home
+- framer.svg (Framer), pour « Framer » — origine indiquée par Simple Icons : https://framer.com
+- gandi.svg (Gandi), pour « Gandi » — origine indiquée par Simple Icons : https://news.gandi.net/en/presskit/
+- garmin.svg (Garmin), pour « Garmin Connect+ » — origine indiquée par Simple Icons : https://creative.garmin.com/styleguide/logo/
+- github.svg (GitHub), pour « GitHub » — origine indiquée par Simple Icons : https://github.com/logos
+- gitlab.svg (GitLab), pour « GitLab » — origine indiquée par Simple Icons : https://about.gitlab.com/press/press-kit/
+- godaddy.svg (GoDaddy), pour « GoDaddy » — origine indiquée par Simple Icons : https://aboutus.godaddy.net/newsroom/media-resources/
+- google.svg (Google), pour « Google One » — origine indiquée par Simple Icons : https://partnermarketinghub.withgoogle.com
+- googlecloud.svg (Google Cloud), pour « Google Cloud » — origine indiquée par Simple Icons : https://cloud.google.com
+- googlegemini.svg (Google Gemini), pour « Google Gemini » — origine indiquée par Simple Icons : https://gemini.google.com
+- googleplay.svg (Google Play), pour « Google Play Pass » — origine indiquée par Simple Icons : https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/primary-logos/
+- grammarly.svg (Grammarly), pour « Grammarly » — origine indiquée par Simple Icons : https://www.grammarly.com/media-assets
+- hbomax.svg (HBO Max), pour « HBO Max » — origine indiquée par Simple Icons : https://commons.wikimedia.org/wiki/File:Max_2025_logo.svg
+- headspace.svg (Headspace), pour « Headspace » — origine indiquée par Simple Icons : https://www.headspace.com/press-and-media
+- hetzner.svg (Hetzner), pour « Hetzner » — origine indiquée par Simple Icons : https://www.hetzner.com
+- hostinger.svg (Hostinger), pour « Hostinger » — origine indiquée par Simple Icons : https://www.hostinger.com/newsroom
+- huggingface.svg (Hugging Face), pour « Hugging Face » — origine indiquée par Simple Icons : https://huggingface.co/brand
+- icloud.svg (iCloud), pour « iCloud+ » — origine indiquée par Simple Icons : https://commons.wikimedia.org/wiki/File:ICloud_logo.svg
+- iledefrancemobilites.svg (Île-de-France Mobilités), pour « Navigo » — origine indiquée par Simple Icons : https://www.iledefrance-mobilites.fr
+- infomaniak.svg (Infomaniak), pour « Infomaniak » — origine indiquée par Simple Icons : https://www.infomaniak.com/en/about/press
+- ionos.svg (Ionos), pour « IONOS » — origine indiquée par Simple Icons : https://www.ionos.de
+- jetbrains.svg (JetBrains), pour « JetBrains » — origine indiquée par Simple Icons : https://www.jetbrains.com/company/brand/logos/
+- kagi.svg (Kagi), pour « Kagi » — origine indiquée par Simple Icons : https://kagi.com
+- kaspersky.svg (Kaspersky), pour « Kaspersky » — origine indiquée par Simple Icons : https://www.kaspersky.com
+- lastpass.svg (LastPass), pour « LastPass » — origine indiquée par Simple Icons : https://lastpass.com/press-room/
+- lequipe.svg (L'Équipe), pour « L'Équipe » — origine indiquée par Simple Icons : https://commons.wikimedia.org/wiki/File:L_Equipe_Logo.svg
+- loom.svg (Loom), pour « Loom » — origine indiquée par Simple Icons : https://www.loom.com/press
+- mailchimp.svg (MailChimp), pour « Mailchimp » — origine indiquée par Simple Icons : https://mailchimp.com/about/brand-assets
+- malwarebytes.svg (Malwarebytes), pour « Malwarebytes » — origine indiquée par Simple Icons : https://www.malwarebytes.com
+- mega.svg (MEGA), pour « MEGA » — origine indiquée par Simple Icons : https://mega.io/media
+- meta.svg (Meta), pour « Meta Verified » — origine indiquée par Simple Icons : https://www.meta.com
+- miro.svg (Miro), pour « Miro » — origine indiquée par Simple Icons : https://miro.com
+- mistralai.svg (Mistral AI), pour « Mistral AI » — origine indiquée par Simple Icons : https://chat.mistral.ai
+- mubi.svg (MUBI), pour « MUBI » — origine indiquée par Simple Icons : https://mubi.com
+- mullvad.svg (Mullvad), pour « Mullvad » — origine indiquée par Simple Icons : https://mullvad.net/press#logos
+- n26.svg (N26), pour « N26 » — origine indiquée par Simple Icons : https://n26.com
+- namecheap.svg (Namecheap), pour « Namecheap » — origine indiquée par Simple Icons : https://www.namecheap.com
+- netflix.svg (Netflix), pour « Netflix » — origine indiquée par Simple Icons : https://brand.netflix.com/en/assets/logos
+- netlify.svg (Netlify), pour « Netlify » — origine indiquée par Simple Icons : https://www.netlify.com/about/#brand-assets
+- newyorktimes.svg (New York Times), pour « The New York Times » — origine indiquée par Simple Icons : https://www.nytimes.com
+- nextdns.svg (NextDNS), pour « NextDNS » — origine indiquée par Simple Icons : https://github.com/simple-icons/simple-icons/pull/9150#issuecomment-1856317201
+- nordvpn.svg (NordVPN), pour « NordVPN » — origine indiquée par Simple Icons : https://nordvpn.com/press-area/
+- norton.svg (Norton), pour « Norton » — origine indiquée par Simple Icons : https://us.norton.com
+- notion.svg (Notion), pour « Notion » — origine indiquée par Simple Icons : https://www.notion.so
+- nvidia.svg (NVIDIA), pour « GeForce NOW » — origine indiquée par Simple Icons : https://www.nvidia.com/en-us
+- obsidian.svg (Obsidian), pour « Obsidian » — origine indiquée par Simple Icons : https://obsidian.md
+- orange.svg (Orange), pour « Orange » — origine indiquée par Simple Icons : https://brand.orange.com
+- ovh.svg (OVH), pour « OVHcloud » — origine indiquée par Simple Icons : https://www.ovh.com/ca/en/newsroom/
+- paramountplus.svg (Paramount+), pour « Paramount+ » — origine indiquée par Simple Icons : https://www.paramount.com/brand/paramount-plus
+- patreon.svg (Patreon), pour « Patreon » — origine indiquée par Simple Icons : https://www.patreon.com/brand
+- peloton.svg (Peloton), pour « Peloton » — origine indiquée par Simple Icons : https://press.onepeloton.com/#logos
+- perplexity.svg (Perplexity), pour « Perplexity » — origine indiquée par Simple Icons : https://www.perplexity.ai
+- playstation.svg (PlayStation), pour « PlayStation Plus » — origine indiquée par Simple Icons : https://www.playstation.com/en-us/
+- plex.svg (Plex), pour « Plex » — origine indiquée par Simple Icons : https://brand.plex.tv
+- privateinternetaccess.svg (Private Internet Access), pour « Private Internet Access » — origine indiquée par Simple Icons : https://www.privateinternetaccess.com
+- proton.svg (Proton), pour « Proton » — origine indiquée par Simple Icons : https://proton.me/media/kit
+- protondrive.svg (Proton Drive), pour « Proton Drive » — origine indiquée par Simple Icons : https://proton.me/media/kit
+- protonmail.svg (Proton Mail), pour « Proton Mail » — origine indiquée par Simple Icons : https://proton.me/media/kit
+- protonvpn.svg (Proton VPN), pour « Proton VPN » — origine indiquée par Simple Icons : https://proton.me/media/kit
+- rakutenkobo.svg (Rakuten Kobo), pour « Kobo Plus » — origine indiquée par Simple Icons : https://www.kobo.com
+- raycast.svg (Raycast), pour « Raycast » — origine indiquée par Simple Icons : https://www.raycast.com/press
+- revolut.svg (Revolut), pour « Revolut » — origine indiquée par Simple Icons : https://developer.revolut.com/docs/resources/marketing-assets-guidelines/marketing-guidelines
+- scaleway.svg (Scaleway), pour « Scaleway » — origine indiquée par Simple Icons : https://ultraviolet.scaleway.com
+- setapp.svg (Setapp), pour « Setapp » — origine indiquée par Simple Icons : https://setapp.com
+- shopify.svg (Shopify), pour « Shopify » — origine indiquée par Simple Icons : https://www.shopify.com/brand-assets
+- skillshare.svg (Skillshare), pour « Skillshare » — origine indiquée par Simple Icons : https://www.skillshare.com
+- snapchat.svg (Snapchat), pour « Snapchat+ » — origine indiquée par Simple Icons : https://www.snapchat.com/brand-guidelines
+- sncf.svg (SNCF), pour « SNCF » — origine indiquée par Simple Icons : https://www.sncf.com
+- soundcloud.svg (SoundCloud), pour « SoundCloud » — origine indiquée par Simple Icons : https://press.soundcloud.com
+- spotify.svg (Spotify), pour « Spotify » — origine indiquée par Simple Icons : https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo
+- squarespace.svg (Squarespace), pour « Squarespace » — origine indiquée par Simple Icons : https://www.squarespace.com/logo-guidelines
+- steam.svg (Steam), pour « Steam » — origine indiquée par Simple Icons : https://partner.steamgames.com/doc/marketing/branding
+- strava.svg (Strava), pour « Strava » — origine indiquée par Simple Icons : https://itunes.apple.com/us/app/strava-running-and-cycling-gps/id426826309
+- substack.svg (Substack), pour « Substack » — origine indiquée par Simple Icons : https://on.substack.com
+- suno.svg (Suno), pour « Suno » — origine indiquée par Simple Icons : https://suno.com
+- surfshark.svg (Surfshark), pour « Surfshark » — origine indiquée par Simple Icons : https://surfshark.com/press/assets
+- telegram.svg (Telegram), pour « Telegram Premium » — origine indiquée par Simple Icons : https://telegram.org/tour/screenshots
+- tidal.svg (TIDAL), pour « TIDAL » — origine indiquée par Simple Icons : https://tidal.com/press
+- tinder.svg (Tinder), pour « Tinder » — origine indiquée par Simple Icons : https://www.gotinder.com/press
+- todoist.svg (Todoist), pour « Todoist » — origine indiquée par Simple Icons : https://doist.com/press
+- trello.svg (Trello), pour « Trello » — origine indiquée par Simple Icons : https://atlassian.design/resources/logo-library
+- tresorit.svg (Tresorit), pour « Tresorit » — origine indiquée par Simple Icons : https://tresorit.com/press
+- tuta.svg (Tuta), pour « Tuta » — origine indiquée par Simple Icons : https://github.com/tutao/tutanota/blob/65d087b1bc2cb7aee46e7a46431303483d2da986/resources/favicon/logo-favicon.svg
+- twitch.svg (Twitch), pour « Twitch » — origine indiquée par Simple Icons : https://brand.twitch.tv
+- uber.svg (Uber), pour « Uber One » — origine indiquée par Simple Icons : https://assets.uber.com/d/k4nuxdZ8MC7E/logos/collection/151
+- ubereats.svg (Uber Eats), pour « Uber Eats » — origine indiquée par Simple Icons : https://assets.uber.com/d/k4nuxdZ8MC7E/logos/collection/150
+- ubisoft.svg (Ubisoft), pour « Ubisoft+ » — origine indiquée par Simple Icons : https://www.ubisoft.com/en-US/company/overview.aspx
+- udemy.svg (Udemy), pour « Udemy » — origine indiquée par Simple Icons : https://udemy.com
+- vercel.svg (Vercel), pour « Vercel » — origine indiquée par Simple Icons : https://vercel.com/geist/brands
+- webflow.svg (Webflow), pour « Webflow » — origine indiquée par Simple Icons : https://brand-at.webflow.io/resources#logos
+- wix.svg (Wix), pour « Wix » — origine indiquée par Simple Icons : https://www.wix.com/about/design-assets
+- x.svg (X), pour « X Premium » — origine indiquée par Simple Icons : https://x.com
+- youtube.svg (YouTube), pour « YouTube Premium » — origine indiquée par Simple Icons : https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors
+- youtubemusic.svg (YouTube Music), pour « YouTube Music » — origine indiquée par Simple Icons : https://partnermarketinghub.withgoogle.com/#/brands
+- zapier.svg (Zapier), pour « Zapier » — origine indiquée par Simple Icons : https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design
+- zoom.svg (Zoom), pour « Zoom » — origine indiquée par Simple Icons : https://brand.zoom.us/media-library/

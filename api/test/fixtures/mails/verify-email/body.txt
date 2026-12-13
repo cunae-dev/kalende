@@ -1,0 +1,1 @@
+Bonjour {{displayName}}, code {{code}}, lien {{link}}, valable {{expiresIn}}.

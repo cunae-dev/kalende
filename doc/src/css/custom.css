@@ -1,0 +1,26 @@
+/* Couleurs de Kalende (bleu roi) ; polices du système, aucune police téléchargée. */
+:root {
+  --ifm-color-primary: #1d4ed8;
+  --ifm-color-primary-dark: #1a46c2;
+  --ifm-color-primary-darker: #1942b8;
+  --ifm-color-primary-darkest: #143697;
+  --ifm-color-primary-light: #3b66e3;
+  --ifm-color-primary-lighter: #4a71e5;
+  --ifm-color-primary-lightest: #7393ec;
+  --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #8fb0ff;
+  --ifm-color-primary-dark: #6f98ff;
+  --ifm-color-primary-darker: #5f8cff;
+  --ifm-color-primary-darkest: #2f69ff;
+  --ifm-color-primary-light: #afc8ff;
+  --ifm-color-primary-lighter: #bfd3ff;
+  --ifm-color-primary-lightest: #eef3ff;
+}
+.note-publication {
+  background: var(--ifm-color-primary-lightest);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+[data-theme='dark'] .note-publication { background: #1a2540; }

@@ -1,0 +1,16 @@
+Bonjour {{displayName}},
+
+Bienvenue sur Kalende ! Pour activer votre compte, saisissez ce code sur l’écran de validation :
+
+{{code}}
+
+Il est valable {{expiresIn}}.
+
+Vous pouvez aussi activer votre compte directement avec ce lien :
+{{link}}
+
+Vous n’avez pas créé de compte Kalende ? Ignorez ce mail : rien ne sera activé.
+
+—
+Kalende, le suivi des abonnements et des dépenses récurrentes.
+Ce mail est envoyé automatiquement : inutile d’y répondre.

@@ -1,0 +1,14 @@
+Liste de la bibliothèque d'icônes (icon-library.json)
+=====================================================
+
+Source : dashboard-icons (https://github.com/homarr-labs/dashboard-icons), fichier metadata.json,
+au commit indiqué dans icon-library.json. Seuls les noms et les alias sont repris ; ni auteurs ni
+adresses. Générée par api/scripts/icon-library.ts.
+
+Licence : Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), licence du projet
+dashboard-icons. Les images elles-mêmes ne sont pas livrées avec Kalende : le serveur télécharge
+seulement celle qu'un espace choisit (KALENDE_ICON_LIBRARY).
+
+Marques : les noms et logos restent la propriété de leurs titulaires. La licence ne donne aucun
+droit sur les marques. Ils servent seulement à reconnaître un abonnement, sans lien ni
+approbation des titulaires.

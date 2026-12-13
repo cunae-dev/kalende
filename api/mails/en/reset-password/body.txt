@@ -1,0 +1,17 @@
+Hi {{displayName}},
+
+Someone asked for a new password for your Kalende account. Choose it with this link, valid for {{expiresIn}} and usable only once:
+
+{{link}}
+
+In the mobile app, you can also enter this code:
+
+{{code}}
+
+Once your password is changed, Kalende signs you out on all your devices: sign in again with the new one.
+
+Didn’t ask for this? Ignore this email: your password stays the same.
+
+—
+Kalende, keeping track of your subscriptions and recurring expenses.
+This email is sent automatically: please don’t reply.

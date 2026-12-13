@@ -1,0 +1,1 @@
+Bonjour {{displayName}}, rejoindre {{householdName}} en quittant {{currentHouseholdName}}, lien {{link}}, valable {{expiresIn}}.

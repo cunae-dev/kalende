@@ -1,0 +1,13 @@
+Bonjour,
+
+Quelqu’un, peut-être vous, a voulu créer un compte Kalende avec cette adresse. Vous en avez déjà un : il suffit de vous connecter.
+
+{{link}}
+
+Mot de passe oublié ? Choisissez « Mot de passe oublié » sur la page de connexion.
+
+Si ce n’était pas vous, ignorez ce mail : rien n’a changé sur votre compte.
+
+—
+Kalende, le suivi des abonnements et des dépenses récurrentes.
+Ce mail est envoyé automatiquement : inutile d’y répondre.

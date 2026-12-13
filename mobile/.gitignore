@@ -1,0 +1,10 @@
+# Projets natifs générés par `expo prebuild` (CNG) : jamais commités.
+android/
+ios/
+.expo/
+node_modules/
+coverage/
+*.apk
+*.aab
+*.keystore
+*.jks

@@ -1,0 +1,12 @@
+Bonjour {{displayName}},
+
+Une invitation vous attend : rejoignez {{householdName}} sur Kalende pour suivre ensemble abonnements et dépenses récurrentes.
+
+Choisissez votre mot de passe pour activer votre compte. Le lien est valable {{expiresIn}} :
+{{link}}
+
+Si vous ne vous attendiez pas à cette invitation, ignorez ce mail : aucun accès ne sera ouvert.
+
+—
+Kalende, le suivi des abonnements et des dépenses récurrentes.
+Ce mail est envoyé automatiquement : inutile d’y répondre.

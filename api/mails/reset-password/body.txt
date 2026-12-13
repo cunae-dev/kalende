@@ -1,0 +1,17 @@
+Bonjour {{displayName}},
+
+Une demande de nouveau mot de passe a été faite pour votre compte Kalende. Choisissez-le avec ce lien, valable {{expiresIn}} et utilisable une seule fois :
+
+{{link}}
+
+Dans l’application mobile, vous pouvez aussi saisir ce code :
+
+{{code}}
+
+Une fois le mot de passe changé, Kalende se déconnecte sur tous vos appareils : reconnectez-vous avec le nouveau.
+
+Vous n’avez rien demandé ? Ignorez ce mail : votre mot de passe reste le même.
+
+—
+Kalende, le suivi des abonnements et des dépenses récurrentes.
+Ce mail est envoyé automatiquement : inutile d’y répondre.
