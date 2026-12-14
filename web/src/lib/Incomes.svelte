@@ -8,7 +8,7 @@
   import ReferenceSelect from './ReferenceSelect.svelte';
   import PeriodPicker from './PeriodPicker.svelte';
   import CurrencySelect from './CurrencySelect.svelte';
-  import { t } from './i18n';
+  import { intlLocale, t } from './i18n';
   import { incomeReader } from './income-reading';
   import { fieldAttributes, formValue, getFieldErrors, type FieldErrors } from './field-errors';
 
@@ -92,7 +92,7 @@
   let filters = $derived([...new Map(incomes.map(income => [
     beneficiaryKey(income),
     income.userId ? beneficiary(income) : t('inc.noAccountName', { name: beneficiary(income) }),
-  ]))].sort((a, b) => a[1].localeCompare(b[1], 'fr')));
+  ]))].sort((a, b) => a[1].localeCompare(b[1], intlLocale())));
   // Tri selon la langue (revue UX du 09/12) : un nom accentué ne passe plus en fin de liste.
   let visibleIncomes = $derived(sortByName(incomes.filter((income) => !filter || beneficiaryKey(income) === filter)));
 

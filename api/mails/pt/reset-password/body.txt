@@ -1,0 +1,17 @@
+Olá, {{displayName}},
+
+Foi pedida uma nova palavra-passe para a sua conta Kalende. Escolha-a com esta ligação, válida durante {{expiresIn}} e de utilização única:
+
+{{link}}
+
+Na aplicação móvel, também pode introduzir este código:
+
+{{code}}
+
+Depois de alterar a palavra-passe, o Kalende termina a sessão em todos os seus dispositivos: inicie sessão novamente com a nova.
+
+Não pediu isto? Ignore este e-mail: a sua palavra-passe mantém-se.
+
+—
+Kalende, o acompanhamento das suas subscrições e despesas recorrentes.
+Este e-mail é enviado automaticamente: não responda.

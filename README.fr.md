@@ -43,7 +43,7 @@ Kalende n'est pas une application de budget. Vous saisissez une fois vos abonnem
 - **Dépenses pro et perso** : option par espace, badge « Pro », totaux séparés, limite sur le perso.
 - **Vos données** : export CSV, suppression du compte et purge de l'espace.
 - **API** : jetons personnels en lecture seule ou en lecture-écriture.
-- **Au quotidien** : français et anglais, thème clair, sombre ou système, trois couleurs d'accent, application web installable, application Android avec rappels locaux, mode démo.
+- **Au quotidien** : onze langues (français, anglais, allemand, espagnol, italien, néerlandais, portugais, polonais, suédois, tchèque, danois), thème clair, sombre ou système, trois couleurs d'accent, application web installable, application Android avec rappels locaux, mode démo.
 
 ## Deux façons de l'utiliser
 
@@ -72,7 +72,7 @@ docker compose logs kalende | grep "installation :"
 
 Ouvrez `http://127.0.0.1:3000`, saisissez le code d'installation, puis créez votre compte admin. HTTPS, accès depuis d'autres appareils, mails, sauvegardes et mises à jour : tout est dans la [documentation d'installation](https://doc.kalende.fr/installation).
 
-Images publiées : `ghcr.io/cunae-dev/kalende:<version>` (par exemple `ghcr.io/cunae-dev/kalende:1.0.0`, sans préfixe `v`) et `ghcr.io/cunae-dev/kalende:latest`. Pour la construire vous-même depuis les sources : `docker build -t kalende .`, puis `KALENDE_IMAGE=kalende` dans `.env`.
+Images publiées : `ghcr.io/cunae-dev/kalende:<version>` (par exemple `ghcr.io/cunae-dev/kalende:1.1.0`, sans préfixe `v`) et `ghcr.io/cunae-dev/kalende:latest`. Pour la construire vous-même depuis les sources : `docker build -t kalende .`, puis `KALENDE_IMAGE=kalende` dans `.env`.
 
 ## Android
 

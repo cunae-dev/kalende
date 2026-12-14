@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Kalende API
-  version: 1.0.0
+  version: 1.1.0
   description: >
     Contrat 0.4.0 (#71, #59, #60), après 0.3.1. Règles métier et refus : modele-de-donnees.md.
     Montants en centimes entiers ; dates civiles YYYY-MM-DD.
@@ -1327,8 +1327,8 @@ components:
         locale: { anyOf: [{ $ref: "#/components/schemas/Locale" }, { type: "null" }], description: "Langue des mails et des listes préremplies (#83) ; null : jamais choisie, français" }
     Locale:
       type: string
-      enum: [fr, en]
-      description: "Langue (#83). Un nouveau membre reçoit celle de l'admin qui l'ajoute ; un nouvel espace reçoit les listes préremplies de cette langue."
+      enum: [fr, en, de, es, nl, pt, it, pl, sv, cs, da]
+      description: "Langue (#83) ; pt désigne le portugais du Portugal. Un nouveau membre reçoit celle de l'admin qui l'ajoute ; un nouvel espace reçoit les listes préremplies de cette langue."
     UserSummary:
       type: object
       required: [id, displayName]

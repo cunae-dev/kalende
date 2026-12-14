@@ -38,7 +38,7 @@ describe('migration 0.2 → 0.3 des données existantes', () => {
        INSERT INTO revision (entry_id, effective_from, amount_cents, cycle_unit, cycle_interval, anchor_date)
          SELECT id, '2027-01-15', 1000, 'month', 1, '2027-01-15' FROM recurring_entry;`,
     );
-    assert.deepEqual(await migrate(db), ['002_multi_foyer.sql', '003_jetons_mails.sql', '004_references_par_defaut', '005_icone_abonnement.sql', '006_comptes.sql', '007_mode.sql', '008_types_revenu_par_defaut', '009_taux_de_change.sql', '010_langue.sql', '011_demo.sql', '012_modes.sql', '013_securite.sql', '014_jetons.sql', '015_pro_perso.sql', '016_index_quota_icones.sql', '017_index_references_et_nettoyage.sql', '018_webhook_notifications.sql']);
+    assert.deepEqual(await migrate(db), ['002_multi_foyer.sql', '003_jetons_mails.sql', '004_references_par_defaut', '005_icone_abonnement.sql', '006_comptes.sql', '007_mode.sql', '008_types_revenu_par_defaut', '009_taux_de_change.sql', '010_langue.sql', '011_demo.sql', '012_modes.sql', '013_securite.sql', '014_jetons.sql', '015_pro_perso.sql', '016_index_quota_icones.sql', '017_index_references_et_nettoyage.sql', '018_webhook_notifications.sql', '019_langues.sql']);
   });
   after(() => db.end());
 

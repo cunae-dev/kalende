@@ -1,7 +1,7 @@
 // Visite guidée (après l'accueil d'un nouveau foyer) : chaque étape met une zone de l'app en
 // lumière, assombrit le reste et l'explique en deux phrases. Vue une fois par compte et par
 // navigateur, comme l'accueil : aucun drapeau côté serveur.
-import type { MessageKey } from './i18n/fr.ts';
+import type { MessageKey } from './i18n/index.ts';
 import type { Section } from './navigation.ts';
 import { browserStorage } from './storage.ts';
 

@@ -27,7 +27,7 @@ describe('inscription et connexion par mail', () => {
   it('/meta indique le mode et si l’inscription est ouverte ; pas de premier lancement sur le service', async () => {
     assert.deepEqual((await app.inject('/api/v1/meta')).json(), {
       name: 'kalende',
-      version: '1.0.0',
+      version: '1.1.0',
       mode: 'multi',
       signupOpen: true,
       setupRequired: false,

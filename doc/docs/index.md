@@ -1,14 +1,14 @@
 ---
 id: index
-title: "Kalende 1.0.0"
+title: "Kalende 1.1.0"
 sidebar_label: "Présentation"
 sidebar_position: 1
 slug: /
 ---
 
-# Kalende 1.0.0
+# Kalende 1.1.0
 
-Kalende suit les abonnements, les dépenses récurrentes et les revenus, seul ou à plusieurs : montants datés, calendrier des échéances, total du mois, limite mensuelle, plusieurs devises et deux langues (français, anglais). Il ne se connecte jamais à une banque : tout se saisit à la main.
+Kalende suit les abonnements, les dépenses récurrentes et les revenus, seul ou à plusieurs : montants datés, calendrier des échéances, total du mois, limite mensuelle, plusieurs devises et onze langues (français, anglais, allemand, espagnol, italien, néerlandais, portugais, polonais, suédois, tchèque et danois). Il ne se connecte jamais à une banque : tout se saisit à la main.
 
 Ce guide explique comment utiliser l'application. Pour installer Kalende sur votre propre serveur, voyez la section [Auto-hébergement](./auto-hebergement).
 

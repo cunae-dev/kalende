@@ -15,7 +15,7 @@ import { clearLocalNotifications, syncLocalNotifications } from './native-notifi
 import { readSession, saveSession } from './session';
 import { closeLocalSession, performLogout, scheduleSessionExpiry } from './session-logic';
 import {
-  ApiError, apiMessage, createApi, emptyMonth, householdDate, mayOnboard, needsOnboarding, readSkipped, readTourDone, saveSkipped, saveTourDone, isLocale, locale, readServer, setLocale, t, type Income, type ScopeFilter, type Session, type User,
+  ApiError, apiMessage, createApi, detectLocale, emptyMonth, householdDate, mayOnboard, needsOnboarding, readSkipped, readTourDone, saveSkipped, saveTourDone, isLocale, locale, readServer, setLocale, t, type Income, type ScopeFilter, type Session, type User,
 } from './shared';
 import { ThemeProvider, useTheme } from './theme';
 import { Button, Heading, Message, Txt, styles as ui } from './ui';
@@ -34,10 +34,10 @@ import { Opening } from './Opening';
 
 const sections: Section[] = ['accueil', 'revenus', 'calendrier', 'bilan', 'parametres'];
 
-/** Langue de l'appareil (Intl de Hermes) : anglais si elle commence par « en », français sinon. */
 function deviceLocale() {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().locale.toLowerCase().startsWith('en') ? 'en' : 'fr';
+    const language = Intl.DateTimeFormat().resolvedOptions().locale;
+    return detectLocale(null, language ? [language.replaceAll('_', '-')] : []);
   } catch {
     return 'fr';
   }
@@ -454,7 +454,8 @@ function Root({ onOpened }: { onOpened: () => void }) {
                   <View style={[styles.navIcon, current && { backgroundColor: colors.tint }]}>
                     <NavIcon section={id} color={color} />
                   </View>
-                  <Txt size={11.5} weight={current ? 'bold' : 'medium'} numberOfLines={1} style={{ color, lineHeight: 15 }}>
+                  <Txt size={11.5} weight={current ? 'bold' : 'medium'} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}
+                    style={{ color, lineHeight: 15, textAlign: 'center' }}>
                     {t(`nav.${id}`)}
                   </Txt>
                 </Pressable>

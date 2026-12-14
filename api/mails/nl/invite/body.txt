@@ -1,0 +1,12 @@
+Hallo {{displayName}},
+
+Je bent uitgenodigd om lid te worden van {{householdName}} op Kalende en samen abonnementen en terugkerende uitgaven bij te houden.
+
+Kies je wachtwoord om je account te activeren. De link is {{expiresIn}} geldig:
+{{link}}
+
+Verwachtte je deze uitnodiging niet? Negeer deze e-mail: er wordt geen toegang geopend.
+
+—
+Kalende, het overzicht van je abonnementen en terugkerende uitgaven.
+Deze e-mail is automatisch verzonden: antwoord er niet op.

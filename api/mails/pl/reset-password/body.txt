@@ -1,0 +1,17 @@
+Cześć, {{displayName}}!
+
+Ktoś poprosił o zmianę hasła do twojego konta Kalende. Ustaw nowe hasło za pomocą jednorazowego linku, który jest ważny przez {{expiresIn}}:
+
+{{link}}
+
+W aplikacji mobilnej możesz też wpisać ten kod:
+
+{{code}}
+
+Po zmianie hasła Kalende wyloguje cię na wszystkich urządzeniach. Zaloguj się ponownie, używając nowego hasła.
+
+Jeśli to nie ty, zignoruj tę wiadomość. Hasło się nie zmieni.
+
+—
+Kalende pomaga ci śledzić subskrypcje i stałe wydatki.
+To wiadomość automatyczna. Nie odpowiadaj na nią.

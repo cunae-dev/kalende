@@ -1,0 +1,16 @@
+Dobrý den, {{displayName}},
+
+Máte pozvánku do prostoru {{householdName}} v Kalende, kde můžete společně sledovat předplatná a pravidelné výdaje.
+
+S touto adresou už účet máte. Účet i heslo vám zůstanou.
+
+Pozor! Připojením k prostoru {{householdName}} opustíte svůj současný prostor {{currentHouseholdName}}. Pokud v něm kromě vás nikdo není, prostor se smaže i se všemi daty. Nejdříve si data exportujte. V nabídce „Nastavení“ zvolte „Exportovat moje data“.
+
+Bez vašeho potvrzení se nic nezmění. Přihlaste se a Kalende vám ukáže, co se změní, než vás požádá o souhlas. Odkaz platí {{expiresIn}}:
+{{link}}
+
+Pokud jste pozvánku nečekali, tento e-mail ignorujte. Na vašem účtu se nic nezmění.
+
+—
+Kalende vám pomáhá sledovat předplatná a pravidelné výdaje.
+Tento e-mail byl odeslán automaticky. Neodpovídejte na něj.

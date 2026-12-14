@@ -31,6 +31,15 @@ const silent: Log = { info: () => {}, warn: () => {}, error: () => {} };
 const DURATION: Record<Locale, { hours: string; minutes: string }> = {
   fr: { hours: 'heures', minutes: 'minutes' },
   en: { hours: 'hours', minutes: 'minutes' },
+  de: { hours: 'Stunden', minutes: 'Minuten' },
+  es: { hours: 'horas', minutes: 'minutos' },
+  nl: { hours: 'uur', minutes: 'minuten' },
+  pt: { hours: 'horas', minutes: 'minutos' },
+  it: { hours: 'ore', minutes: 'minuti' },
+  pl: { hours: 'godziny', minutes: 'minut' },
+  sv: { hours: 'timmar', minutes: 'minuter' },
+  cs: { hours: 'hodin', minutes: 'minut' },
+  da: { hours: 'timer', minutes: 'minutter' },
 };
 
 /** Durée de validité dans la langue du mail (#83). */

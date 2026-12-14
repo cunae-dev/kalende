@@ -1,0 +1,12 @@
+Olá, {{displayName}},
+
+Recebeu um convite para aderir a {{householdName}} no Kalende e acompanhar em conjunto as subscrições e as despesas recorrentes.
+
+Escolha a sua palavra-passe para ativar a conta. A ligação é válida durante {{expiresIn}}:
+{{link}}
+
+Se não esperava este convite, ignore este e-mail: não será aberto nenhum acesso.
+
+—
+Kalende, o acompanhamento das suas subscrições e despesas recorrentes.
+Este e-mail é enviado automaticamente: não responda.

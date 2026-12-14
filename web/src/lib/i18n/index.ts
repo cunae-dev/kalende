@@ -1,19 +1,57 @@
-// Traduction de l'interface (#83), sans dépendance : un dictionnaire typé par langue et t().
-// Langue : celle choisie sur cet appareil, sinon celle du navigateur (anglais si elle commence par
-// « en », français sinon). Une fois connecté, celle du compte l'emporte (champ locale, !75).
-import { en } from './en.ts';
-import { fr, type MessageKey } from './fr.ts';
+// Traduction de l'interface (#83), sans dépendance : un dictionnaire par langue et t().
+// Les textes sont dans messages/<langue>.json, le format lu et écrit par Weblate. fr.json est la
+// source : il fixe les clés. L'anglais est complet ; ailleurs, un texte absent passe par l'anglais.
+// Langue : celle choisie sur cet appareil, sinon la première du navigateur que Kalende connaît,
+// sinon l'anglais. Une fois connecté, celle du compte l'emporte (champ locale, !75).
+import cs from './messages/cs.json' with { type: 'json' };
+import da from './messages/da.json' with { type: 'json' };
+import de from './messages/de.json' with { type: 'json' };
+import en from './messages/en.json' with { type: 'json' };
+import es from './messages/es.json' with { type: 'json' };
+import fr from './messages/fr.json' with { type: 'json' };
+import it from './messages/it.json' with { type: 'json' };
+import nl from './messages/nl.json' with { type: 'json' };
+import pl from './messages/pl.json' with { type: 'json' };
+import pt from './messages/pt.json' with { type: 'json' };
+import sv from './messages/sv.json' with { type: 'json' };
 import { browserStorage } from '../storage.ts';
 
-export type { MessageKey } from './fr.ts';
+export type MessageKey = keyof typeof fr;
 
-export const locales = ['fr', 'en'] as const;
+export const locales = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'sv', 'cs', 'da'] as const;
 export type Locale = typeof locales[number];
 
 /** Nom de chaque langue dans sa propre langue, pour le choix dans Paramètres. */
-export const localeNames: Record<Locale, string> = { fr: 'Français', en: 'English' };
+export const localeNames: Record<Locale, string> = {
+  fr: 'Français',
+  en: 'English',
+  de: 'Deutsch',
+  es: 'Español',
+  it: 'Italiano',
+  nl: 'Nederlands',
+  pt: 'Português',
+  pl: 'Polski',
+  sv: 'Svenska',
+  cs: 'Čeština',
+  da: 'Dansk',
+};
 
-const dictionaries: Record<Locale, Record<MessageKey, string>> = { fr, en };
+/** Locale Intl des dates et montants. Anglais britannique : jour/mois/année ; portugais du Portugal. */
+const intlLocales: Record<Locale, string> = {
+  fr: 'fr-FR',
+  en: 'en-GB',
+  de: 'de-DE',
+  es: 'es-ES',
+  it: 'it-IT',
+  nl: 'nl-NL',
+  pt: 'pt-PT',
+  pl: 'pl-PL',
+  sv: 'sv-SE',
+  cs: 'cs-CZ',
+  da: 'da-DK',
+};
+
+const dictionaries: Record<Locale, Partial<Record<MessageKey, string>>> = { fr, en, de, es, it, nl, pt, pl, sv, cs, da };
 const storageKey = 'kalende.locale';
 
 type LocaleStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -38,8 +76,8 @@ export function detectLocale(
   } catch {
     // Stockage bloqué : on suit le navigateur.
   }
-  const first = languages.find((language) => /^(fr|en)\b/i.test(language)) ?? '';
-  return first.toLowerCase().startsWith('en') ? 'en' : 'fr';
+  const known = languages.map((language) => language.toLowerCase().split('-')[0]).find(isLocale);
+  return known ?? (languages.length > 0 ? 'en' : 'fr');
 }
 
 let current: Locale = detectLocale();
@@ -53,9 +91,8 @@ export function locale(): Locale {
   return current;
 }
 
-/** Locale Intl des dates et montants : français de France, anglais britannique (jour/mois/année). */
 export function intlLocale(lang: Locale = current): string {
-  return lang === 'en' ? 'en-GB' : 'fr-FR';
+  return intlLocales[lang];
 }
 
 /** Change la langue des textes lus ensuite et la garde sur l'appareil. */
@@ -74,7 +111,8 @@ export function setLocale(next: Locale, storage: LocaleStorage | null = browserS
  * Une valeur absente laisse {nom} visible, pour qu'un oubli se voie à la relecture.
  */
 export function t(key: MessageKey, values: Record<string, string | number> = {}, lang: Locale = current): string {
-  const text = dictionaries[lang][key] ?? fr[key];
+  // || : Weblate peut écrire une chaîne vide pour un texte pas encore traduit.
+  const text = dictionaries[lang][key] || en[key] || fr[key];
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => name in values ? String(values[name]) : whole);
 }
 

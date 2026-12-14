@@ -1,0 +1,12 @@
+Hej {{displayName}}
+
+Du er inviteret til området {{householdName}} i Kalende, hvor I sammen kan holde styr på abonnementer og faste udgifter.
+
+Vælg en adgangskode for at aktivere din konto. Linket gælder i {{expiresIn}}:
+{{link}}
+
+Hvis du ikke ventede denne invitation, kan du se bort fra mailen. Der gives ingen adgang.
+
+—
+Kalende hjælper dig med at holde styr på abonnementer og faste udgifter.
+Denne mail er sendt automatisk. Undlad at svare på den.

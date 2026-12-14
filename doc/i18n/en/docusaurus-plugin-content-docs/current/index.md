@@ -1,14 +1,14 @@
 ---
 id: index
-title: "Kalende 1.0.0"
+title: "Kalende 1.1.0"
 sidebar_label: "Introduction"
 sidebar_position: 1
 slug: /
 ---
 
-# Kalende 1.0.0
+# Kalende 1.1.0
 
-Kalende tracks subscriptions, recurring expenses and income, alone or together: dated amounts, a calendar of payment dates, the month's total, a monthly limit, several currencies and two languages (French, English). It never connects to a bank: everything is entered by hand.
+Kalende tracks subscriptions, recurring expenses and income, alone or together: dated amounts, a calendar of payment dates, the month's total, a monthly limit, several currencies and eleven languages (French, English, German, Spanish, Italian, Dutch, Portuguese, Polish, Swedish, Czech and Danish). It never connects to a bank: everything is entered by hand.
 
 This guide explains how to use the application. To install Kalende on your own server, see the [Self-hosting](./auto-hebergement) section.
 

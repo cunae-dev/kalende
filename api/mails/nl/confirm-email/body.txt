@@ -1,0 +1,11 @@
+Hallo {{displayName}},
+
+Je wilt dit adres gebruiken voor je Kalende-account. Bevestig het met deze link, {{expiresIn}} geldig en maar één keer te gebruiken:
+
+{{link}}
+
+Niet aangevraagd? Negeer deze e-mail: het adres van je account blijft hetzelfde.
+
+—
+Kalende, het overzicht van je abonnementen en terugkerende uitgaven.
+Deze e-mail is automatisch verzonden: antwoord er niet op.

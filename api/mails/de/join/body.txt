@@ -1,0 +1,16 @@
+Hallo {{displayName}},
+
+Eine Einladung wartet auf Sie: Treten Sie {{householdName}} auf Kalende bei, um Abos und wiederkehrende Ausgaben gemeinsam im Blick zu behalten.
+
+Sie haben bereits ein Konto mit dieser Adresse: Sie behalten es, mit demselben Passwort.
+
+Achtung: Wenn Sie {{householdName}} beitreten, verlassen Sie Ihren aktuellen Bereich {{currentHouseholdName}}. Sind Sie dort das einzige Mitglied, wird er mit seinen Daten gelöscht: Exportieren Sie diese vorher mit „Meine Daten exportieren“ in den Einstellungen.
+
+Solange Sie nicht bestätigen, ändert sich nichts: Melden Sie sich an, und Kalende zeigt Ihnen die Änderungen, bevor Ihre Zustimmung erfragt wird. Gültigkeit des Links: {{expiresIn}}:
+{{link}}
+
+Diese Einladung nicht erwartet? Ignorieren Sie diese E-Mail: An Ihrem Konto ändert sich nichts.
+
+—
+Kalende, für den Überblick über Ihre Abos und wiederkehrenden Ausgaben.
+Diese E-Mail wird automatisch versendet: Bitte antworten Sie nicht.

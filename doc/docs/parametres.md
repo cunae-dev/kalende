@@ -10,7 +10,7 @@ Les paramètres sont rangés en quatre rubriques.
 
 ## Apparence {#apparence}
 
-- **Langue** : français ou anglais. Elle est gardée sur l'appareil et sur votre compte : les mails de Kalende partent dans cette langue.
+- **Langue** : français, anglais, allemand, espagnol, italien, néerlandais, portugais, polonais, suédois, tchèque ou danois. Elle est gardée sur l'appareil et sur votre compte : les mails de Kalende partent dans cette langue.
 - **Couleur** : bleu roi, indigo ou océan.
 - **Affichage** : clair, sombre, ou **Système** pour suivre le réglage de l'appareil.
 
@@ -40,7 +40,7 @@ Pour les administrateurs :
 
 Pour tous :
 
-- **Exporter mes données** : un fichier CSV des abonnements et revenus, au format d'un tableur français (point-virgule) ou anglais (virgule).
+- **Exporter mes données** : un fichier CSV des abonnements et revenus, avec des points-virgules (tableurs français, allemand, espagnol, etc.) ou des virgules (tableur anglais).
 - **Vider les données de l'espace** (administrateur) : supprime abonnements, revenus, historique, catégories et moyens de paiement, mais garde l'espace et ses comptes. Il faut taper le nom de l'espace. C'est définitif : exportez d'abord.
 - **Supprimer mon compte** : avec votre mot de passe. Un administrateur peut supprimer aussi l'espace entier ; le dernier membre l'emporte avec lui.
 

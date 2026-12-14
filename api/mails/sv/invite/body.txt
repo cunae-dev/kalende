@@ -1,0 +1,12 @@
+Hej {{displayName}}!
+
+Du har fått en inbjudan till {{householdName}} på Kalende så att ni tillsammans kan hålla koll på abonnemang och återkommande utgifter.
+
+Välj ett lösenord för att aktivera ditt konto. Länken gäller i {{expiresIn}}:
+{{link}}
+
+Om du inte väntade dig den här inbjudan kan du bortse från mejlet. Ingen får tillgång.
+
+—
+Kalende hjälper dig att hålla koll på abonnemang och återkommande utgifter.
+Det här mejlet skickas automatiskt. Svara inte på det.

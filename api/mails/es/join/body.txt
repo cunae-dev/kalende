@@ -1,0 +1,16 @@
+Hola, {{displayName}}:
+
+Tienes una invitación pendiente: únete a {{householdName}} en Kalende para seguir juntos las suscripciones y los gastos recurrentes.
+
+Ya tienes una cuenta con esta dirección: la conservas, con la misma contraseña.
+
+Atención: al unirte a {{householdName}}, abandonas tu espacio actual, {{currentHouseholdName}}. Si eres su único miembro, se eliminará con sus datos: expórtalos antes con «Exportar mis datos» en Ajustes.
+
+No cambia nada hasta que confirmes: inicia sesión y Kalende te mostrará qué cambia antes de pedirte tu conformidad. El enlace es válido durante {{expiresIn}}:
+{{link}}
+
+¿No esperabas esta invitación? Ignora este correo: no cambia nada en tu cuenta.
+
+—
+Kalende, el seguimiento de tus suscripciones y gastos recurrentes.
+Este correo se envía automáticamente: no respondas.

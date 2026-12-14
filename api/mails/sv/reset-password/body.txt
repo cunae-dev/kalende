@@ -1,0 +1,17 @@
+Hej {{displayName}}!
+
+Någon har begärt ett nytt lösenord för ditt Kalende-konto. Välj ett med den här engångslänken som gäller i {{expiresIn}}:
+
+{{link}}
+
+I mobilappen kan du också ange den här koden:
+
+{{code}}
+
+När du har bytt lösenord loggar Kalende ut dig på alla dina enheter. Logga in igen med det nya lösenordet.
+
+Om du inte har bett om det kan du bortse från mejlet. Ditt lösenord ändras inte.
+
+—
+Kalende hjälper dig att hålla koll på abonnemang och återkommande utgifter.
+Det här mejlet skickas automatiskt. Svara inte på det.

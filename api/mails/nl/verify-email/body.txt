@@ -1,0 +1,16 @@
+Hallo {{displayName}},
+
+Welkom bij Kalende! Voer deze code in op het verificatiescherm om je account te activeren:
+
+{{code}}
+
+De code is {{expiresIn}} geldig.
+
+Je kunt je account ook rechtstreeks activeren met deze link:
+{{link}}
+
+Geen Kalende-account aangemaakt? Negeer deze e-mail: er wordt niets geactiveerd.
+
+—
+Kalende, het overzicht van je abonnementen en terugkerende uitgaven.
+Deze e-mail is automatisch verzonden: antwoord er niet op.

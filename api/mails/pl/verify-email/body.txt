@@ -1,0 +1,16 @@
+Cześć, {{displayName}}!
+
+Witaj w Kalende! Aby aktywować konto, wpisz ten kod na ekranie weryfikacji:
+
+{{code}}
+
+Kod jest ważny przez {{expiresIn}}.
+
+Możesz też aktywować konto za pomocą tego linku:
+{{link}}
+
+Jeśli nie zakładasz konta w Kalende, zignoruj tę wiadomość. Konto nie zostanie aktywowane.
+
+—
+Kalende pomaga ci śledzić subskrypcje i stałe wydatki.
+To wiadomość automatyczna. Nie odpowiadaj na nią.

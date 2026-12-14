@@ -1,0 +1,17 @@
+Hej {{displayName}}
+
+Nogen har bedt om en ny adgangskode til din Kalende-konto. Vælg en ny med dette engangslink, som gælder i {{expiresIn}}:
+
+{{link}}
+
+I mobilappen kan du også indtaste denne kode:
+
+{{code}}
+
+Når du har ændret din adgangskode, logger Kalende dig ud på alle dine enheder. Log ind igen med den nye adgangskode.
+
+Hvis du ikke har bedt om det, kan du se bort fra mailen. Din adgangskode ændres ikke.
+
+—
+Kalende hjælper dig med at holde styr på abonnementer og faste udgifter.
+Denne mail er sendt automatisk. Undlad at svare på den.

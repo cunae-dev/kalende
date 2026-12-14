@@ -10,13 +10,31 @@ import { getHousehold } from './household.ts';
 const HEADERS: Record<Locale, string[]> = {
   fr: ['Type', 'Nom', 'Montant actuel', 'Devise', 'Périodicité', 'Tous les', 'Date de référence', 'Prochaine échéance', 'État', 'Date de fin', 'Catégorie', 'Moyen de paiement', 'Type de revenu', 'Bénéficiaire', 'Notes'],
   en: ['Type', 'Name', 'Current amount', 'Currency', 'Frequency', 'Every', 'Anchor date', 'Next payment', 'Status', 'End date', 'Category', 'Payment method', 'Income type', 'Beneficiary', 'Notes'],
+  de: ['Typ', 'Name', 'Aktueller Betrag', 'Währung', 'Turnus', 'Alle', 'Referenzdatum', 'Nächste Fälligkeit', 'Status', 'Enddatum', 'Kategorie', 'Zahlungsmethode', 'Einkommensart', 'Empfänger', 'Notizen'],
+  es: ['Tipo', 'Nombre', 'Importe actual', 'Divisa', 'Periodicidad', 'Cada', 'Fecha de referencia', 'Próximo vencimiento', 'Estado', 'Fecha de fin', 'Categoría', 'Medio de pago', 'Tipo de ingreso', 'Beneficiario', 'Notas'],
+  nl: ['Type', 'Naam', 'Huidig bedrag', 'Valuta', 'Frequentie', 'Elke', 'Referentiedatum', 'Volgende vervaldatum', 'Status', 'Einddatum', 'Categorie', 'Betaalmethode', 'Type inkomen', 'Begunstigde', 'Notities'],
+  pt: ['Tipo', 'Nome', 'Montante atual', 'Moeda', 'Periodicidade', 'A cada', 'Data de referência', 'Próximo vencimento', 'Estado', 'Data de fim', 'Categoria', 'Método de pagamento', 'Tipo de rendimento', 'Beneficiário', 'Notas'],
+  it: ['Tipo', 'Nome', 'Importo attuale', 'Valuta', 'Periodicità', 'Ogni', 'Data di riferimento', 'Prossima scadenza', 'Stato', 'Data di fine', 'Categoria', 'Metodo di pagamento', 'Tipo di entrata', 'Beneficiario', 'Note'],
+  pl: ['Typ', 'Nazwa', 'Bieżąca kwota', 'Waluta', 'Cykl', 'Co', 'Data odniesienia', 'Następny termin', 'Status', 'Data zakończenia', 'Kategoria', 'Metoda płatności', 'Rodzaj przychodu', 'Odbiorca', 'Notatki'],
+  sv: ['Typ', 'Namn', 'Aktuellt belopp', 'Valuta', 'Period', 'Varje', 'Referensdatum', 'Nästa förfallodag', 'Status', 'Slutdatum', 'Kategori', 'Betalningsmetod', 'Inkomsttyp', 'Mottagare', 'Anteckningar'],
+  cs: ['Typ', 'Název', 'Aktuální částka', 'Měna', 'Cyklus', 'Interval', 'Referenční datum', 'Příští splatnost', 'Stav', 'Datum ukončení', 'Kategorie', 'Způsob platby', 'Typ příjmu', 'Příjemce', 'Poznámky'],
+  da: ['Type', 'Navn', 'Aktuelt beløb', 'Valuta', 'Periode', 'Hver', 'Referencedato', 'Næste forfaldsdato', 'Status', 'Slutdato', 'Kategori', 'Betalingsmetode', 'Indkomsttype', 'Modtager', 'Noter'],
 };
 /** Colonne ajoutée seulement quand l'option pro/perso est active (#105, revue #114). */
-const SCOPE_HEADER: Record<Locale, string> = { fr: 'Périmètre', en: 'Scope' };
+const SCOPE_HEADER: Record<Locale, string> = { fr: 'Périmètre', en: 'Scope', de: 'Bereich', es: 'Ámbito', nl: 'Bereik', pt: 'Âmbito', it: 'Ambito', pl: 'Zakres', sv: 'Område', cs: 'Oblast', da: 'Område' };
 const BOM = String.fromCharCode(0xfeff);
 const WORDS: Record<Locale, Record<string, string>> = {
   fr: { expense: 'Abonnement', income: 'Revenu', week: 'semaine', month: 'mois', year: 'an', active: 'actif', ended: 'arrêté', personal: 'Perso', professional: 'Pro' },
   en: { expense: 'Subscription', income: 'Income', week: 'week', month: 'month', year: 'year', active: 'active', ended: 'ended', personal: 'Personal', professional: 'Professional' },
+  de: { expense: 'Abo', income: 'Einnahme', week: 'Woche', month: 'Monat', year: 'Jahr', active: 'aktiv', ended: 'beendet', personal: 'Privat', professional: 'Beruflich' },
+  es: { expense: 'Suscripción', income: 'Ingreso', week: 'semana', month: 'mes', year: 'año', active: 'activa', ended: 'finalizada', personal: 'Personal', professional: 'Profesional' },
+  nl: { expense: 'Abonnement', income: 'Inkomsten', week: 'week', month: 'maand', year: 'jaar', active: 'actief', ended: 'gestopt', personal: 'Privé', professional: 'Zakelijk' },
+  pt: { expense: 'Subscrição', income: 'Rendimento', week: 'semana', month: 'mês', year: 'ano', active: 'ativo', ended: 'terminado', personal: 'Pessoal', professional: 'Profissional' },
+  it: { expense: 'Abbonamento', income: 'Entrata', week: 'settimana', month: 'mese', year: 'anno', active: 'attivo', ended: 'terminato', personal: 'Personale', professional: 'Professionale' },
+  pl: { expense: 'Subskrypcja', income: 'Przychód', week: 'tydzień', month: 'miesiąc', year: 'rok', active: 'aktywne', ended: 'zakończone', personal: 'Prywatne', professional: 'Firmowe' },
+  sv: { expense: 'Abonnemang', income: 'Inkomst', week: 'vecka', month: 'månad', year: 'år', active: 'aktiv', ended: 'avslutad', personal: 'Privat', professional: 'Arbete' },
+  cs: { expense: 'Předplatné', income: 'Příjem', week: 'týden', month: 'měsíc', year: 'rok', active: 'aktivní', ended: 'ukončeno', personal: 'Osobní', professional: 'Pracovní' },
+  da: { expense: 'Abonnement', income: 'Indkomst', week: 'uge', month: 'måned', year: 'år', active: 'aktiv', ended: 'afsluttet', personal: 'Privat', professional: 'Erhverv' },
 };
 
 /**

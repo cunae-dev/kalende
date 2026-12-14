@@ -1,0 +1,11 @@
+Olá, {{displayName}},
+
+Pretende usar este endereço na sua conta Kalende. Confirme-o com esta ligação, válida durante {{expiresIn}} e de utilização única:
+
+{{link}}
+
+Não pediu isto? Ignore este e-mail: o endereço da sua conta mantém-se.
+
+—
+Kalende, o acompanhamento das suas subscrições e despesas recorrentes.
+Este e-mail é enviado automaticamente: não responda.

@@ -1,0 +1,12 @@
+Cześć, {{displayName}}!
+
+Masz zaproszenie do przestrzeni {{householdName}} w Kalende. Możecie tam wspólnie śledzić subskrypcje i stałe wydatki.
+
+Ustaw hasło, aby aktywować konto. Link jest ważny przez {{expiresIn}}:
+{{link}}
+
+Jeśli nie spodziewasz się tego zaproszenia, zignoruj wiadomość. Dostęp nie zostanie przyznany.
+
+—
+Kalende pomaga ci śledzić subskrypcje i stałe wydatki.
+To wiadomość automatyczna. Nie odpowiadaj na nią.

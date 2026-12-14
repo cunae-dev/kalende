@@ -1,0 +1,16 @@
+Cześć, {{displayName}}!
+
+Masz zaproszenie do przestrzeni {{householdName}} w Kalende. Możecie tam wspólnie śledzić subskrypcje i stałe wydatki.
+
+Masz już konto z tym adresem. Zachowasz je i swoje dotychczasowe hasło.
+
+Uwaga! Gdy dołączysz do przestrzeni {{householdName}}, opuścisz obecną przestrzeń {{currentHouseholdName}}. Jeśli nie ma w niej nikogo poza tobą, zostanie usunięta wraz z danymi. Najpierw wyeksportuj dane. W menu „Ustawienia” wybierz „Eksportuj moje dane”.
+
+Nic się nie zmieni bez twojego potwierdzenia. Zaloguj się, a Kalende pokaże ci zmiany, zanim poprosi o zgodę. Link jest ważny przez {{expiresIn}}:
+{{link}}
+
+Jeśli nie spodziewasz się tego zaproszenia, zignoruj wiadomość. Na twoim koncie nic się nie zmieni.
+
+—
+Kalende pomaga ci śledzić subskrypcje i stałe wydatki.
+To wiadomość automatyczna. Nie odpowiadaj na nią.

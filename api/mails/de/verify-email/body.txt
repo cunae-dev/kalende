@@ -1,0 +1,16 @@
+Hallo {{displayName}},
+
+Willkommen bei Kalende! Um Ihr Konto zu aktivieren, geben Sie diesen Code auf dem Bestätigungsbildschirm ein:
+
+{{code}}
+
+Gültigkeit: {{expiresIn}}.
+
+Sie können Ihr Konto auch direkt mit diesem Link aktivieren:
+{{link}}
+
+Kein Kalende-Konto erstellt? Ignorieren Sie diese E-Mail: Es wird nichts aktiviert.
+
+—
+Kalende, für den Überblick über Ihre Abos und wiederkehrenden Ausgaben.
+Diese E-Mail wird automatisch versendet: Bitte antworten Sie nicht.

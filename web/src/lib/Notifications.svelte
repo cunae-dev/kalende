@@ -254,7 +254,7 @@
 </script>
 
 {#snippet docLink()}
-  <a href={locale() === 'en' ? 'https://doc.kalende.fr/en/api#webhook' : 'https://doc.kalende.fr/api#webhook'}
+  <a href={locale() === 'fr' ? 'https://doc.kalende.fr/api#webhook' : 'https://doc.kalende.fr/en/api#webhook'}
     target="_blank" rel="noopener">{t('webhook.docLink')}</a>
 {/snippet}
 

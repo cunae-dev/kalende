@@ -4,9 +4,12 @@ App Android (iOS plus tard) qui parle à n'importe quel serveur Kalende en HTTPS
 
 ## Principe
 
-- **Code commun avec le web, sans copie** : `src/shared.ts` importe `web/src/lib` (client d'API, textes FR/EN,
+- **Code commun avec le web, sans copie** : `src/shared.ts` importe `web/src/lib` (client d'API, textes communs,
   formats, calculs). Metro surveille ce dossier (`metro.config.js`). Une correction d'API ou de texte côté web
   vaut pour l'app.
+- **Textes propres au mobile** : Weblate utilise `src/i18n/*.json` avec `fr.json` comme source. Pour ajouter une langue,
+  enregistrer son catalogue dans `src/texts.ts`, reprendre les listes de `api/src/defaults.ts` dans
+  `src/additional-defaults.ts` et lancer `npm test` avec les changements web et API.
 - **Thème du web** : mêmes couleurs (`src/theme.tsx`, reprises d'`app.css`), trois accents, clair/sombre/système,
   police Manrope embarquée (instances statiques 300 à 700 tirées de la police variable du web, OFL).
 - **Menu en bas** : Accueil, Revenus, Calendrier, Bilan, Paramètres, comme le web sur téléphone.

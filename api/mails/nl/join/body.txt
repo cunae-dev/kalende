@@ -1,0 +1,16 @@
+Hallo {{displayName}},
+
+Er wacht een uitnodiging op je: word lid van {{householdName}} op Kalende en houd samen abonnementen en terugkerende uitgaven bij.
+
+Je hebt al een account met dit adres: dat houd je, met hetzelfde wachtwoord.
+
+Let op: als je lid wordt van {{householdName}}, verlaat je je huidige ruimte, {{currentHouseholdName}}. Ben je daar het enige lid, dan wordt die met alle gegevens verwijderd: exporteer ze eerst met ‘Mijn gegevens exporteren’ in Instellingen.
+
+Er verandert niets zolang je niet bevestigt: log in, en Kalende laat zien wat er verandert voordat om je akkoord wordt gevraagd. De link is {{expiresIn}} geldig:
+{{link}}
+
+Verwachtte je deze uitnodiging niet? Negeer deze e-mail: er verandert niets aan je account.
+
+—
+Kalende, het overzicht van je abonnementen en terugkerende uitgaven.
+Deze e-mail is automatisch verzonden: antwoord er niet op.

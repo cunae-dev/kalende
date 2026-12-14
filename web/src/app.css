@@ -8,6 +8,16 @@
   src: url('./lib/fonts/manrope-latin-wght-normal.woff2') format('woff2');
 }
 
+/* Lettres d'Europe centrale (polonais, tchèque) : chargé seulement si la page en contient. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./lib/fonts/manrope-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
 /* Bricolage Grotesque (choix du 09/12) : le nom « Kalende » et les grands titres
    seulement ; Manrope reste pour tout le texte. Variable 200–800, jeu latin, licence OFL 1.1
    (lib/fonts/OFL-bricolage-grotesque.txt). */
@@ -17,6 +27,16 @@
   font-weight: 200 800;
   font-display: swap;
   src: url('./lib/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Lettres d'Europe centrale (polonais, tchèque) : chargé seulement si la page en contient. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./lib/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 
 /* Couleur d'accent (#46, #62) : bleu roi par défaut, indigo et océan au choix (menu Thème). Les
@@ -599,6 +619,12 @@ a.wordmark:hover { color: var(--accent); }
   .app-nav a { flex-direction: column; gap: .15rem; padding: .35rem .2rem; font-size: .78rem; text-align: center; }
   .app-nav a[aria-current='page'] { background: transparent; }
   .app-nav a[aria-current='page'] svg { padding: .1rem .7rem; border-radius: 1rem; background: var(--tint); box-sizing: content-box; }
+}
+
+/* Écran étroit : un libellé long (« Einstellungen ») prend la place laissée par les courts. */
+@media (max-width: 22rem) {
+  .app-nav li { flex: 1 1 auto; }
+  .app-nav a { font-size: .72rem; padding-inline: .1rem; }
 }
 
 @media (min-width: 52rem) {

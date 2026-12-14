@@ -10,7 +10,7 @@ Settings are grouped in four sections.
 
 ## Appearance {#apparence}
 
-- **Language**: French or English. It is kept on the device and on your account: Kalende's emails are sent in this language.
+- **Language**: French, English, German, Spanish, Italian, Dutch, Portuguese, Polish, Swedish, Czech or Danish. It is kept on the device and on your account: Kalende's emails are sent in this language.
 - **Colour**: royal blue, indigo or ocean.
 - **Display**: light, dark, or **System** to follow the device's setting.
 
@@ -40,7 +40,7 @@ For admins:
 
 For everyone:
 
-- **Export my data**: a CSV file of subscriptions and income, in a French (semicolon) or English (comma) spreadsheet format.
+- **Export my data**: a CSV file of subscriptions and income, with semicolons (French, German, Spanish and similar spreadsheets) or commas (English spreadsheet).
 - **Clear the space's data** (admin): deletes subscriptions, income, history, categories and payment methods, but keeps the space and its accounts. You must type the space's name. It is final: export first.
 - **Delete my account**: with your password. An admin can also delete the whole space; the last member takes it with them.
 

@@ -1,0 +1,12 @@
+Hallo {{displayName}},
+
+Sie sind eingeladen, {{householdName}} auf Kalende beizutreten und Abos und wiederkehrende Ausgaben gemeinsam im Blick zu behalten.
+
+Wählen Sie Ihr Passwort, um Ihr Konto zu aktivieren. Gültigkeit des Links: {{expiresIn}}:
+{{link}}
+
+Falls Sie diese Einladung nicht erwartet haben, ignorieren Sie diese E-Mail: Es wird kein Zugang geöffnet.
+
+—
+Kalende, für den Überblick über Ihre Abos und wiederkehrenden Ausgaben.
+Diese E-Mail wird automatisch versendet: Bitte antworten Sie nicht.

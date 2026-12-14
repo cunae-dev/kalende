@@ -1,0 +1,16 @@
+Hej {{displayName}}!
+
+Du har fått en inbjudan till {{householdName}} på Kalende så att ni tillsammans kan hålla koll på abonnemang och återkommande utgifter.
+
+Du har redan ett konto med den här adressen. Du behåller både kontot och lösenordet.
+
+Varning! När du går med i {{householdName}} lämnar du ditt nuvarande utrymme, {{currentHouseholdName}}. Om du är den enda medlemmen raderas utrymmet och alla data i det. Exportera dina data först genom att välja ”Exportera mina data” under ”Inställningar”.
+
+Inget ändras förrän du bekräftar. Logga in så visar Kalende vad som ändras innan du får godkänna det. Länken gäller i {{expiresIn}}:
+{{link}}
+
+Om du inte väntade dig den här inbjudan kan du bortse från mejlet. Inget ändras på ditt konto.
+
+—
+Kalende hjälper dig att hålla koll på abonnemang och återkommande utgifter.
+Det här mejlet skickas automatiskt. Svara inte på det.

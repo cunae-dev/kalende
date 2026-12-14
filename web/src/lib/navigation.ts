@@ -6,7 +6,7 @@ export const sections = [
   { id: 'calendrier', label: 'nav.calendrier' },
   { id: 'bilan', label: 'nav.bilan' },
   { id: 'parametres', label: 'nav.parametres' },
-] as const; // label : clé de traduction (i18n/fr.ts)
+] as const; // label : clé de traduction (i18n/messages/fr.json)
 
 export type Section = typeof sections[number]['id'];
 

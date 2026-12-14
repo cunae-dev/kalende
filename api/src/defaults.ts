@@ -58,6 +58,51 @@ export const DEFAULTS: Record<Locale, Record<Table, readonly string[]>> = {
     payment_method: ['Bank card', 'Direct debit', 'Bank transfer', 'PayPal', 'Alma', 'Klarna'],
     income_type: ['Salary', 'Bonus', 'Benefits', 'Pension', 'Unemployment benefits', 'Rental income'],
   },
+  de: {
+    category: ['Sport', 'Unterhaltung', 'Strom', 'Miete', 'Kosmetik', 'Internet', 'Mobilfunk', 'Gas', 'Wasser', 'Versicherung', 'Transport', 'Streaming', 'Software'],
+    payment_method: ['Bankkarte', 'SEPA-Lastschrift', 'SEPA-Überweisung', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Gehalt', 'Prämie', 'Sozialleistungen', 'Rente', 'Arbeitslosengeld', 'Mieteinnahmen'],
+  },
+  es: {
+    category: ['Deporte', 'Ocio', 'Electricidad', 'Alquiler', 'Cosmética', 'Internet', 'Móvil', 'Gas', 'Agua', 'Seguro', 'Transporte', 'Streaming', 'Software'],
+    payment_method: ['Tarjeta bancaria', 'Domiciliación SEPA', 'Transferencia SEPA', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Salario', 'Prima', 'Prestaciones', 'Jubilación', 'Prestación por desempleo', 'Ingresos por alquiler'],
+  },
+  nl: {
+    category: ['Sport', 'Ontspanning', 'Elektriciteit', 'Huur', 'Verzorging', 'Internet', 'Mobiel', 'Gas', 'Water', 'Verzekering', 'Vervoer', 'Streaming', 'Software'],
+    payment_method: ['Bankkaart', 'SEPA-incasso', 'SEPA-overschrijving', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Salaris', 'Bonus', 'Uitkeringen', 'Pensioen', 'Werkloosheidsuitkering', 'Huurinkomsten'],
+  },
+  pt: {
+    category: ['Desporto', 'Entretenimento', 'Eletricidade', 'Renda', 'Cosmética', 'Internet', 'Telemóvel', 'Gás', 'Água', 'Seguro', 'Transportes', 'Streaming', 'Software'],
+    payment_method: ['Cartão bancário', 'Débito direto SEPA', 'Transferência SEPA', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Salário', 'Prémio', 'Prestações sociais', 'Pensão', 'Subsídio de desemprego', 'Rendas recebidas'],
+  },
+  it: {
+    category: ['Sport', 'Intrattenimento', 'Elettricità', 'Affitto', 'Cosmetica', 'Internet', 'Cellulare', 'Gas', 'Acqua', 'Assicurazione', 'Trasporti', 'Streaming', 'Software'],
+    payment_method: ['Carta bancaria', 'Addebito diretto SEPA', 'Bonifico SEPA', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Stipendio', 'Premio', 'Sussidi', 'Pensione', 'Indennità di disoccupazione', 'Affitti percepiti'],
+  },
+  pl: {
+    category: ['Sport', 'Rozrywka', 'Prąd', 'Czynsz', 'Kosmetyki', 'Internet', 'Telefon komórkowy', 'Gaz', 'Woda', 'Ubezpieczenie', 'Transport', 'Streaming', 'Oprogramowanie'],
+    payment_method: ['Karta płatnicza', 'Polecenie zapłaty SEPA', 'Przelew SEPA', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Wynagrodzenie', 'Premia', 'Świadczenia', 'Emerytura', 'Zasiłek dla bezrobotnych', 'Przychody z najmu'],
+  },
+  sv: {
+    category: ['Sport', 'Underhållning', 'El', 'Hyra', 'Kosmetika', 'Internet', 'Mobiltelefoni', 'Gas', 'Vatten', 'Försäkring', 'Transport', 'Streaming', 'Programvara'],
+    payment_method: ['Bankkort', 'SEPA-autogiro', 'SEPA-överföring', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Lön', 'Bonus', 'Bidrag', 'Pension', 'Arbetslöshetsersättning', 'Hyresintäkter'],
+  },
+  cs: {
+    category: ['Sport', 'Zábava', 'Elektřina', 'Nájem', 'Kosmetika', 'Internet', 'Mobilní telefon', 'Plyn', 'Voda', 'Pojištění', 'Doprava', 'Streamování', 'Software'],
+    payment_method: ['Platební karta', 'SEPA inkaso', 'SEPA převod', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Mzda', 'Prémie', 'Dávky', 'Důchod', 'Podpora v nezaměstnanosti', 'Příjmy z pronájmu'],
+  },
+  da: {
+    category: ['Sport', 'Underholdning', 'El', 'Husleje', 'Kosmetik', 'Internet', 'Mobiltelefoni', 'Gas', 'Vand', 'Forsikring', 'Transport', 'Streaming', 'Software'],
+    payment_method: ['Betalingskort', 'SEPA-direkte debitering', 'SEPA-overførsel', 'PayPal', 'Alma', 'Klarna'],
+    income_type: ['Løn', 'Bonus', 'Ydelser', 'Pension', 'Dagpenge', 'Lejeindtægter'],
+  },
 };
 
 /**

@@ -9,7 +9,7 @@
   let { api, exportSession }: { api: KalendeApi; exportSession?: () => ExportSession } = $props();
 
   // Tableurs en français : « ; » et virgule décimale ; sinon « , » et point décimal.
-  let separator = $state<CsvSeparator>(locale() === 'fr' ? 'semicolon' : 'comma');
+  let separator = $state<CsvSeparator>(locale() === 'en' ? 'comma' : 'semicolon');
   let busy = $state(false);
   let error = $state('');
   let status = $state('');

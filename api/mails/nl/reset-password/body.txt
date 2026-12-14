@@ -1,0 +1,17 @@
+Hallo {{displayName}},
+
+Er is een nieuw wachtwoord aangevraagd voor je Kalende-account. Kies het met deze link, {{expiresIn}} geldig en maar één keer te gebruiken:
+
+{{link}}
+
+In de mobiele app kun je ook deze code invoeren:
+
+{{code}}
+
+Zodra je wachtwoord is gewijzigd, logt Kalende je op al je apparaten uit: log opnieuw in met het nieuwe.
+
+Niet aangevraagd? Negeer deze e-mail: je wachtwoord blijft hetzelfde.
+
+—
+Kalende, het overzicht van je abonnementen en terugkerende uitgaven.
+Deze e-mail is automatisch verzonden: antwoord er niet op.

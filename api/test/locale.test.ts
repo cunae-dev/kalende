@@ -60,7 +60,7 @@ describe('langue du compte (#83)', () => {
     const auth = await verifyAndLogin('fr@exemple.test');
     const patch = (locale: unknown) => app.inject({ method: 'PATCH', url: '/api/v1/auth/me', headers: auth, payload: { locale } });
     assert.equal((await patch('en')).json().locale, 'en');
-    assert.equal((await patch('de')).statusCode, 422);
+    assert.equal((await patch('xx')).statusCode, 422);
     assert.equal((await patch(null)).json().locale, null);
     await patch('en');
     // Le mail suit la langue du compte.

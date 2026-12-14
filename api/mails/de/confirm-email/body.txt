@@ -1,0 +1,11 @@
+Hallo {{displayName}},
+
+Sie möchten diese Adresse für Ihr Kalende-Konto verwenden. Bestätigen Sie sie mit diesem Link ({{expiresIn}} gültig, nur einmal verwendbar):
+
+{{link}}
+
+Nicht angefordert? Ignorieren Sie diese E-Mail: Die Adresse Ihres Kontos bleibt unverändert.
+
+—
+Kalende, für den Überblick über Ihre Abos und wiederkehrenden Ausgaben.
+Diese E-Mail wird automatisch versendet: Bitte antworten Sie nicht.

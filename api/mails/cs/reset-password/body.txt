@@ -1,0 +1,17 @@
+Dobrý den, {{displayName}},
+
+Někdo požádal o nové heslo k vašemu účtu Kalende. Zvolte si ho pomocí jednorázového odkazu, který platí {{expiresIn}}:
+
+{{link}}
+
+V mobilní aplikaci můžete také zadat tento kód:
+
+{{code}}
+
+Po změně hesla vás Kalende odhlásí na všech zařízeních. Přihlaste se znovu s novým heslem.
+
+Pokud jste o změnu nežádali, tento e-mail ignorujte. Heslo se nezmění.
+
+—
+Kalende vám pomáhá sledovat předplatná a pravidelné výdaje.
+Tento e-mail byl odeslán automaticky. Neodpovídejte na něj.

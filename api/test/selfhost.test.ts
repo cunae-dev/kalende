@@ -63,7 +63,7 @@ describe('premier lancement chez soi (#59)', () => {
     try {
       assert.deepEqual((await get(app, '/meta')).json(), {
         name: 'kalende',
-        version: '1.0.0',
+        version: '1.1.0',
         mode: 'standalone',
         signupOpen: false,
         setupRequired: true,

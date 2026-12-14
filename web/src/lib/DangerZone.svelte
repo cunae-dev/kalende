@@ -89,7 +89,7 @@
     exportController = controller;
     const currentSession = exportSession?.();
     try {
-      const name = await downloadExport(api, locale() === 'fr' ? 'semicolon' : 'comma', {
+      const name = await downloadExport(api, locale() === 'en' ? 'comma' : 'semicolon', {
         signal: controller.signal,
         session: currentSession,
       });

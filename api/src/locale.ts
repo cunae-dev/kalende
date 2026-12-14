@@ -1,6 +1,5 @@
-// Langues (#83) : français par défaut, anglais. Ajouter une langue : ce tableau, api/mails/<code>/
-// et les listes préremplies (defaults.ts) ; un modèle de mail absent retombe sur le français.
-export const LOCALES = ['fr', 'en'] as const;
+// Langues du compte (#83). Le code pt désigne le portugais du Portugal.
+export const LOCALES = ['fr', 'en', 'de', 'es', 'nl', 'pt', 'it', 'pl', 'sv', 'cs', 'da'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';
 

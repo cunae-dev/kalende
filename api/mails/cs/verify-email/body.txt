@@ -1,0 +1,16 @@
+Dobrý den, {{displayName}},
+
+Vítejte v Kalende! Pro aktivaci účtu zadejte na ověřovací obrazovce tento kód:
+
+{{code}}
+
+Kód platí {{expiresIn}}.
+
+Účet můžete aktivovat také pomocí tohoto odkazu:
+{{link}}
+
+Pokud jste si účet Kalende nevytvořili, tento e-mail ignorujte. Účet se neaktivuje.
+
+—
+Kalende vám pomáhá sledovat předplatná a pravidelné výdaje.
+Tento e-mail byl odeslán automaticky. Neodpovídejte na něj.

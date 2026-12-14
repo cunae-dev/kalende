@@ -1,0 +1,11 @@
+Hej {{displayName}}!
+
+Du vill använda den här adressen för ditt Kalende-konto. Bekräfta den med den här engångslänken som gäller i {{expiresIn}}:
+
+{{link}}
+
+Om du inte har bett om det kan du bortse från mejlet. Adressen på ditt konto ändras inte.
+
+—
+Kalende hjälper dig att hålla koll på abonnemang och återkommande utgifter.
+Det här mejlet skickas automatiskt. Svara inte på det.

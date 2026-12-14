@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { URL } from 'node:url';
-import { setLocale } from '../src/shared.ts';
+import { locales, setLocale } from '../src/shared.ts';
 import { m, mFor } from '../src/texts.ts';
 
 test('m() suit la langue active et remplace les paramètres connus', () => {
@@ -55,8 +55,7 @@ test('les textes français propres au mobile vouvoient', () => {
 });
 
 test('aucun texte du mobile ne contient « foyer » ni « household »', () => {
-  const source = readFileSync(new URL('../src/texts.ts', import.meta.url), 'utf8');
-  const keys = [...new Set([...source.matchAll(/^\s*'([^']+)':/gm)].map((match) => match[1]))];
+  const keys = Object.keys(catalog('fr'));
   assert.ok(keys.length >= 70, `attendu au moins 70 clés mobile, trouvé ${keys.length}`);
   for (const key of keys) {
     const frText = mFor('fr', key);
@@ -68,4 +67,23 @@ test('aucun texte du mobile ne contient « foyer » ni « household »', () => {
   assert.equal(mFor('fr', 'onboarding.defaults.title'), 'Données de départ');
   assert.match(mFor('en', 'settings.webOnly'), /space members/);
   assert.equal(mFor('en', 'onboarding.defaults.title'), 'Starter data');
+});
+
+function catalog(lang) {
+  return JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), 'utf8'));
+}
+
+test('les catalogues ont les mêmes clés et paramètres et suivent la langue demandée', () => {
+  const source = catalog('fr');
+  const params = text => (text.match(/\{\w+\}/g) ?? []).sort();
+  const languages = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'sv', 'cs', 'da'];
+  for (const lang of new Set([...languages, ...locales])) {
+    const messages = catalog(lang);
+    assert.deepEqual(Object.keys(messages).sort(), Object.keys(source).sort(), lang);
+    for (const [key, text] of Object.entries(messages)) {
+      assert.ok(text.trim(), key);
+      assert.deepEqual(params(text), params(source[key]), lang + ' ' + key);
+      assert.equal(mFor(lang, key), text);
+    }
+  }
 });

@@ -10,9 +10,9 @@ sidebar_position: 7
 
 1. [Sauvegardez](./sauvegarde) la base, et gardez une copie de `compose.yaml` et de `.env`.
 
-2. Récupérez la nouvelle image avec son numéro de version : `docker pull ghcr.io/cunae-dev/kalende:1.0.0`. Ou construisez-la depuis les nouvelles sources : `docker build -t kalende:1.0.0 src`. Gardez l'ancienne image.
+2. Récupérez la nouvelle image avec son numéro de version : `docker pull ghcr.io/cunae-dev/kalende:1.1.0`. Ou construisez-la depuis les nouvelles sources : `docker build -t kalende:1.1.0 src`. Gardez l'ancienne image.
 
-3. Mettez son nom dans `.env` (`KALENDE_IMAGE=ghcr.io/cunae-dev/kalende:1.0.0`), puis `docker compose up -d --wait`.
+3. Mettez son nom dans `.env` (`KALENDE_IMAGE=ghcr.io/cunae-dev/kalende:1.1.0`), puis `docker compose up -d --wait`.
 
 4. Vérifiez : `curl http://127.0.0.1:3000/api/health`, puis connectez-vous.
 

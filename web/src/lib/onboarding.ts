@@ -3,7 +3,7 @@
 // le foyer n'a ni moyen de paiement ni abonnement, et tant que l'admin ne l'a pas passé sur ce navigateur :
 // aucun drapeau côté serveur, aucune route nouvelle.
 import { normalizeSearch } from './choice.ts';
-import type { MessageKey } from './i18n/fr.ts';
+import type { MessageKey } from './i18n/index.ts';
 import { browserStorage } from './storage.ts';
 
 export const onboardingSteps = ['welcome', 'methods', 'done'] as const;

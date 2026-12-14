@@ -1,0 +1,11 @@
+Hola, {{displayName}}:
+
+Quieres usar esta dirección para tu cuenta de Kalende. Confírmala con este enlace, válido durante {{expiresIn}} y de un solo uso:
+
+{{link}}
+
+¿No lo has pedido? Ignora este correo: la dirección de tu cuenta no cambia.
+
+—
+Kalende, el seguimiento de tus suscripciones y gastos recurrentes.
+Este correo se envía automáticamente: no respondas.

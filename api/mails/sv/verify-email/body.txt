@@ -1,0 +1,16 @@
+Hej {{displayName}}!
+
+Välkommen till Kalende! Ange den här koden på verifieringsskärmen för att aktivera ditt konto:
+
+{{code}}
+
+Koden gäller i {{expiresIn}}.
+
+Du kan också aktivera ditt konto via den här länken:
+{{link}}
+
+Om du inte har skapat ett Kalende-konto kan du bortse från mejlet. Inget konto aktiveras.
+
+—
+Kalende hjälper dig att hålla koll på abonnemang och återkommande utgifter.
+Det här mejlet skickas automatiskt. Svara inte på det.

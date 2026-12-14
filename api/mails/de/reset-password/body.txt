@@ -1,0 +1,17 @@
+Hallo {{displayName}},
+
+Für Ihr Kalende-Konto wurde ein neues Passwort angefordert. Wählen Sie es mit diesem Link ({{expiresIn}} gültig, nur einmal verwendbar):
+
+{{link}}
+
+In der mobilen App können Sie auch diesen Code eingeben:
+
+{{code}}
+
+Sobald Ihr Passwort geändert ist, meldet Kalende Sie auf allen Geräten ab: Melden Sie sich mit dem neuen wieder an.
+
+Nicht angefordert? Ignorieren Sie diese E-Mail: Ihr Passwort bleibt unverändert.
+
+—
+Kalende, für den Überblick über Ihre Abos und wiederkehrenden Ausgaben.
+Diese E-Mail wird automatisch versendet: Bitte antworten Sie nicht.

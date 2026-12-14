@@ -1,0 +1,13 @@
+Hallo,
+
+Jemand, vielleicht Sie, wollte mit dieser Adresse ein Kalende-Konto erstellen. Sie haben bereits eines: Melden Sie sich einfach an.
+
+{{link}}
+
+Passwort vergessen? Wählen Sie auf der Anmeldeseite „Passwort vergessen?“.
+
+Falls Sie das nicht waren, ignorieren Sie diese E-Mail: An Ihrem Konto wurde nichts geändert.
+
+—
+Kalende, für den Überblick über Ihre Abos und wiederkehrenden Ausgaben.
+Diese E-Mail wird automatisch versendet: Bitte antworten Sie nicht.

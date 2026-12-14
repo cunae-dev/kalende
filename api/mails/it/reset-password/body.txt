@@ -1,0 +1,17 @@
+Ciao {{displayName}},
+
+È stata richiesta una nuova password per il tuo account Kalende. Sceglila con questo link, valido per {{expiresIn}} e utilizzabile una sola volta:
+
+{{link}}
+
+Nell’app mobile puoi anche inserire questo codice:
+
+{{code}}
+
+Dopo il cambio della password, Kalende ti disconnette da tutti i dispositivi: accedi di nuovo con quella nuova.
+
+Non l’hai chiesto tu? Ignora questa e-mail: la password resta la stessa.
+
+—
+Kalende, per tenere d’occhio abbonamenti e spese ricorrenti.
+Questa e-mail è inviata automaticamente: non rispondere.

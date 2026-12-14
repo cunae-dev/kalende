@@ -10,15 +10,15 @@ This guide creates an empty installation in `standalone` mode (one space), reach
 
 ## 1. Get the sources and the image {#image}
 
-The Kalende source code is published on [GitHub](https://github.com/cunae-dev/kalende), and its image on `ghcr.io/cunae-dev/kalende`. Put the Kalende 1.0.0 sources in a `src` folder, inside a dedicated `kalende` folder. Keep that name: Docker Compose names the database and the network after the folder (`kalende_db-data`, `kalende_default`), and the rest of this guide refers to them.
+The Kalende source code is published on [GitHub](https://github.com/cunae-dev/kalende), and its image on `ghcr.io/cunae-dev/kalende`. Put the Kalende 1.1.0 sources in a `src` folder, inside a dedicated `kalende` folder. Keep that name: Docker Compose names the database and the network after the folder (`kalende_db-data`, `kalende_default`), and the rest of this guide refers to them.
 
 ```sh
 mkdir -p ~/kalende && cd ~/kalende
-git clone --depth 1 --branch v1.0.0 https://github.com/cunae-dev/kalende src
-docker pull ghcr.io/cunae-dev/kalende:1.0.0
+git clone --depth 1 --branch v1.1.0 https://github.com/cunae-dev/kalende src
+docker pull ghcr.io/cunae-dev/kalende:1.1.0
 ```
 
-To build the image yourself instead, from the sources: `docker build -t kalende:1.0.0 src` (a few minutes), then set `KALENDE_IMAGE=kalende:1.0.0` in `.env`. Either way, keep the version number in the image name: at the next update, the old one will still be available to roll back.
+To build the image yourself instead, from the sources: `docker build -t kalende:1.1.0 src` (a few minutes), then set `KALENDE_IMAGE=kalende:1.1.0` in `.env`. Either way, keep the version number in the image name: at the next update, the old one will still be available to roll back.
 
 ## 2. Prepare the settings
 
@@ -36,7 +36,7 @@ In `.env`, set at least `POSTGRES_PASSWORD`, using letters and digits only. For 
 sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" .env
 ```
 
-`KALENDE_IMAGE=ghcr.io/cunae-dev/kalende:1.0.0` and `KALENDE_MODE=standalone` are already there. The other variables are described in [Variables](./configuration).
+`KALENDE_IMAGE=ghcr.io/cunae-dev/kalende:1.1.0` and `KALENDE_MODE=standalone` are already there. The other variables are described in [Variables](./configuration).
 
 ## 3. Start
 
@@ -61,7 +61,7 @@ The code, four groups of four characters, proves that you control the server. It
 
 ## 5. Create the first account
 
-Open `http://127.0.0.1:3000` in a browser, on the machine itself. The screen uses the browser's language (French or English). Enter the code, then your username, your password (at least 12 characters), the space's name, its currency and its time zone. You are the space's admin. The email address is optional; if mail is set up, a confirmation link is sent to it right away.
+Open `http://127.0.0.1:3000` in a browser, on the machine itself. The screen uses the browser's language if Kalende knows it, otherwise English. Enter the code, then your username, your password (at least 12 characters), the space's name, its currency and its time zone. You are the space's admin. The email address is optional; if mail is set up, a confirmation link is sent to it right away.
 
 The space starts with its categories and income types, but **without any payment method**: add the ones you use (card, direct debit, transfer…) from the subscription form or from Settings. A debit on a specific card is simply given a name, for example “BNP Visa perso”; no card number is asked for or stored.
 

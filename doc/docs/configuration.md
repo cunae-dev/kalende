@@ -14,7 +14,7 @@ Toute valeur invalide arrête le démarrage avec un message clair, lisible par `
 |---|---|---|
 | `DATABASE_URL` | obligatoire (posée par compose.yaml) | Adresse PostgreSQL. Sans elle, Kalende refuse de démarrer. |
 | `POSTGRES_PASSWORD` | obligatoire (.env) | Mot de passe de la base, lettres et chiffres seulement : il est repris tel quel dans `DATABASE_URL`. |
-| `KALENDE_IMAGE` | obligatoire (.env) | Image à lancer, avec son numéro de version (`ghcr.io/cunae-dev/kalende:1.0.0`). |
+| `KALENDE_IMAGE` | obligatoire (.env) | Image à lancer, avec son numéro de version (`ghcr.io/cunae-dev/kalende:1.1.0`). |
 | `KALENDE_MODE` | `standalone` | `standalone` ou `multi`, voir [Modes](./modes). Anciens noms acceptés : `selfhost`, `service`. Obligatoire au premier démarrage d'une base venue de la 0.3. |
 | `KALENDE_SETUP_CODE` | généré et écrit au journal | `standalone`, base vide : code du premier lancement, 16 caractères au moins. Ignoré dès qu'un compte existe. |
 | `KALENDE_SIGNUP` | `closed` | `multi` seulement : `open` ouvre l'inscription publique (demande les mails). `open` en `standalone` est refusé au démarrage. |

@@ -1,5 +1,5 @@
 import { apiBase } from './server-address.ts';
-import { t } from './i18n/index.ts';
+import { t, type Locale } from './i18n/index.ts';
 
 type ApiFetch = (path: string, options: RequestInit) => Promise<Response>;
 
@@ -23,7 +23,7 @@ export interface User {
   /** Mot de passe provisoire : la session ne sert qu'à le remplacer (#60). */
   mustChangePassword: boolean;
   /** Langue du compte (#83, !75) ; null : jamais choisie. */
-  locale?: 'fr' | 'en' | null;
+  locale?: Locale | null;
 }
 
 export type MemberAccess = 'invitation' | 'temporary_password';
@@ -38,7 +38,7 @@ export interface AccountChanges {
   displayName?: string;
   email?: string | null;
   currentPassword?: string;
-  locale?: 'fr' | 'en' | null;
+  locale?: Locale | null;
 }
 
 export interface Setup {
@@ -50,7 +50,7 @@ export interface Setup {
   householdName: string;
   currency: string;
   timezone: string;
-  locale?: 'fr' | 'en';
+  locale?: Locale;
 }
 
 export type UserSummary = Pick<User, 'id' | 'displayName'>;
@@ -74,7 +74,7 @@ export interface Signup {
   householdName: string;
   currency: string;
   timezone: string;
-  locale?: 'fr' | 'en';
+  locale?: Locale;
 }
 
 export type Mode = 'multi' | 'standalone';

@@ -3,8 +3,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { URL, fileURLToPath } from 'node:url';
-import { en } from '../src/lib/i18n/en.ts';
-import { fr } from '../src/lib/i18n/fr.ts';
+import en from '../src/lib/i18n/messages/en.json' with { type: 'json' };
+import fr from '../src/lib/i18n/messages/fr.json' with { type: 'json' };
 import { sourceCodeUrl } from '../src/lib/source.ts';
 
 const src = fileURLToPath(new URL('../src', import.meta.url));

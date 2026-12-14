@@ -1,0 +1,16 @@
+Olá, {{displayName}},
+
+Tem um convite à sua espera: adira a {{householdName}} no Kalende para acompanhar em conjunto as subscrições e as despesas recorrentes.
+
+Já tem uma conta com este endereço: mantém-na, com a mesma palavra-passe.
+
+Atenção: ao aderir a {{householdName}}, sai do seu espaço atual, {{currentHouseholdName}}. Se for o único membro, o espaço será eliminado com os respetivos dados: exporte-os antes com «Exportar os meus dados» nas Definições.
+
+Nada muda enquanto não confirmar: inicie sessão e o Kalende mostra-lhe o que muda antes de pedir o seu acordo. A ligação é válida durante {{expiresIn}}:
+{{link}}
+
+Não esperava este convite? Ignore este e-mail: nada muda na sua conta.
+
+—
+Kalende, o acompanhamento das suas subscrições e despesas recorrentes.
+Este e-mail é enviado automaticamente: não responda.

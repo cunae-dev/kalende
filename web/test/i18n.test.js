@@ -3,23 +3,50 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { URL, fileURLToPath } from 'node:url';
-import { en } from '../src/lib/i18n/en.ts';
-import { fr } from '../src/lib/i18n/fr.ts';
-import { locale, setLocale, t } from '../src/lib/i18n/index.ts';
+import de from '../src/lib/i18n/messages/de.json' with { type: 'json' };
+import { locale, localeNames, locales, setLocale, t } from '../src/lib/i18n/index.ts';
 
-/** @type {Record<string, string>} */
-const EN = en;
-/** @type {Record<string, string>} */
-const FR = fr;
+const messages = new URL('../src/lib/i18n/messages/', import.meta.url);
+/** @param {string} lang @returns {Record<string, string>} */
+const read = (lang) => JSON.parse(readFileSync(new URL(`${lang}.json`, messages), 'utf8'));
+const fr = read('fr');
+const en = read('en');
 /** @param {string} text */
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
-test('chaque langue a exactement les clés du français, avec les mêmes valeurs à remplacer', () => {
+test('un fichier de textes par langue proposée, et inversement', () => {
+  assert.deepEqual(readdirSync(messages).sort(), locales.map((lang) => `${lang}.json`).sort());
+  assert.deepEqual(Object.keys(localeNames).sort(), [...locales].sort());
+});
+
+test('l’anglais, langue de repli, a exactement les clés du français', () => {
   assert.deepEqual(Object.keys(en).sort(), Object.keys(fr).sort());
-  for (const key of Object.keys(FR)) {
-    assert.deepEqual(placeholders(EN[key]), placeholders(FR[key]), key);
-    assert.ok(EN[key].trim(), `texte anglais vide : ${key}`);
+  for (const key of Object.keys(fr)) assert.ok(en[key].trim(), `texte anglais vide : ${key}`);
+});
+
+// Weblate écrit ces fichiers : un texte peut manquer, mais jamais une clé inconnue ni une valeur perdue.
+test('chaque langue : clés connues et mêmes valeurs à remplacer que le français', () => {
+  for (const lang of locales) {
+    for (const [key, text] of Object.entries(read(lang))) {
+      assert.ok(key in fr, `${lang} : clé inconnue ${key}`);
+      if (text) assert.deepEqual(placeholders(text), placeholders(fr[key]), `${lang} : ${key}`);
+    }
   }
+});
+
+test('un texte absent ou vide passe par l’anglais', () => {
+  /** @type {Record<string, string | undefined>} Même objet que celui lu par t(). */
+  const texts = de;
+  const saved = texts['nav.accueil'];
+  try {
+    for (const missing of ['', undefined]) {
+      texts['nav.accueil'] = missing;
+      assert.equal(t('nav.accueil', {}, 'de'), 'Home');
+    }
+  } finally {
+    texts['nav.accueil'] = saved;
+  }
+  assert.equal(t('nav.accueil', {}, 'de'), 'Start');
 });
 
 test('t() rend le français par défaut et remplace les valeurs', () => {

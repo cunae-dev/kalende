@@ -61,6 +61,6 @@ test('lecteurs d’écran : l’ouverture annonce « Chargement de Kalende… »
   assert.match(opening, /accessibilityRole="progressbar"/);
   assert.match(opening, /isReduceMotionEnabled/);
   assert.match(read('../src/App.tsx'), /<Opening ready=\{ready && opened\} label=\{t\('app\.loading'/);
-  assert.match(read('../../web/src/lib/i18n/fr.ts'), /'app\.loading': 'Chargement de Kalende…'/);
-  assert.match(read('../../web/src/lib/i18n/en.ts'), /'app\.loading': 'Loading Kalende…'/);
+  assert.match(read('../../web/src/lib/i18n/messages/fr.json'), /"app\.loading": "Chargement de Kalende…"/);
+  assert.match(read('../../web/src/lib/i18n/messages/en.json'), /"app\.loading": "Loading Kalende…"/);
 });

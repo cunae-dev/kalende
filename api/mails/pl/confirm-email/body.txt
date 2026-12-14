@@ -1,0 +1,11 @@
+Cześć, {{displayName}}!
+
+Chcesz używać tego adresu na koncie Kalende. Potwierdź go za pomocą jednorazowego linku, który jest ważny przez {{expiresIn}}:
+
+{{link}}
+
+Jeśli to nie ty, zignoruj tę wiadomość. Adres na twoim koncie się nie zmieni.
+
+—
+Kalende pomaga ci śledzić subskrypcje i stałe wydatki.
+To wiadomość automatyczna. Nie odpowiadaj na nią.

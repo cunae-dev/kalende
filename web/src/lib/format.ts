@@ -19,11 +19,11 @@ export function approxMoney(cents: number, currency: string, approximate: boolea
   return `${approximate ? '≈ ' : ''}${formatMoney(cents, currency)}`;
 }
 
-/** Montant à modifier dans un champ : virgule en français, point en anglais ; parseCents lit les deux. */
+/** Montant à modifier dans un champ : point en anglais, virgule ailleurs ; parseCents lit les deux. */
 export function inputMoney(cents: number | null) {
   if (cents === null) return '';
   const text = (cents / 100).toFixed(2);
-  return locale() === 'fr' ? text.replace('.', ',') : text;
+  return locale() === 'en' ? text : text.replace('.', ',');
 }
 
 export function householdDate(timeZone: string, now = new Date()) {

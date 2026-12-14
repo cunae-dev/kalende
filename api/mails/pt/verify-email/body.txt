@@ -1,0 +1,16 @@
+Olá, {{displayName}},
+
+Boas-vindas ao Kalende! Para ativar a sua conta, introduza este código no ecrã de verificação:
+
+{{code}}
+
+É válido durante {{expiresIn}}.
+
+Também pode ativar a conta diretamente com esta ligação:
+{{link}}
+
+Não criou uma conta Kalende? Ignore este e-mail: nada será ativado.
+
+—
+Kalende, o acompanhamento das suas subscrições e despesas recorrentes.
+Este e-mail é enviado automaticamente: não responda.

@@ -1,0 +1,13 @@
+Cześć!
+
+Ktoś próbuje założyć konto Kalende z tym adresem. Masz już konto, wystarczy się zalogować.
+
+{{link}}
+
+Na stronie logowania wybierz „Nie pamiętasz hasła?”, jeśli chcesz ustawić nowe hasło.
+
+Jeśli to nie ty, zignoruj tę wiadomość. Na twoim koncie nic się nie zmieniło.
+
+—
+Kalende pomaga ci śledzić subskrypcje i stałe wydatki.
+To wiadomość automatyczna. Nie odpowiadaj na nią.

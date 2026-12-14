@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { intlLocale, locales } from '../src/shared.ts';
+import { mFor } from '../src/texts.ts';
 import {
   anyLocalNotificationEnabled, clampMonthlyDay, defaultLocalNotificationPrefs,
   localNotificationPrefsKey, notificationWindow, planDueNotifications, planLocalNotifications,
@@ -160,4 +162,25 @@ test('planDueNotifications groupe par date, ignore revenus et passé, et formate
   const enAll = planDueNotifications(occurrences, { enabled: true, daysBefore: 1 }, { now, lang: 'en' });
   assert.equal(enAll[1].title, '3 expenses due tomorrow');
   assert.match(enAll[1].body, /Internet, Assurance and 1 more/);
+});
+
+test('les rappels utilisent les dates, montants et textes de chaque langue disponible', () => {
+  const now = new Date(2026, 0, 1);
+  const item = { direction: 'expense', name: 'Test', date: '2026-01-20', amountCents: 12345, currency: 'EUR' };
+  for (const lang of locales) {
+    const tag = intlLocale(lang);
+    const date = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short' }).format(new Date(2026, 0, 20));
+    const amount = new Intl.NumberFormat(tag, { style: 'currency', currency: 'EUR' }).format(123.45);
+    for (const daysBefore of [1, 3, 7]) {
+      const prefs = { enabled: true, daysBefore };
+      const [single] = planDueNotifications([item], prefs, { now, lang });
+      assert.equal(single.body, mFor(lang, 'localNotif.dueBodySingle', { name: item.name, amount, date }));
+      for (const count of [2, 3, 5, 12, 22]) {
+        const [group] = planDueNotifications(Array(count).fill(item), prefs, { now, lang });
+        const key = daysBefore === 1 ? 'localNotif.dueTomorrowMany' : 'localNotif.dueInDaysMany';
+        assert.equal(group.title, mFor(lang, key, { days: daysBefore, count }));
+        assert.doesNotMatch(group.title + group.body, /[{}]/);
+      }
+    }
+  }
 });

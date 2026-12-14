@@ -1,0 +1,11 @@
+Hej {{displayName}}
+
+Du vil bruge denne adresse til din Kalende-konto. Bekræft den med dette engangslink, som gælder i {{expiresIn}}:
+
+{{link}}
+
+Hvis du ikke har bedt om det, kan du se bort fra mailen. Adressen på din konto ændres ikke.
+
+—
+Kalende hjælper dig med at holde styr på abonnementer og faste udgifter.
+Denne mail er sendt automatisk. Undlad at svare på den.

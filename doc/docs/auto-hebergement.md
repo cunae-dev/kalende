@@ -11,7 +11,7 @@ Cette section s'adresse à la personne qui installe Kalende sur son propre serve
 
 :::note
 
-**Code source et image.** Le code de Kalende 1.0.0 est publié sur [GitHub](https://github.com/cunae-dev/kalende), sous licence AGPL-3.0, et son image sur `ghcr.io/cunae-dev/kalende` ([voir l'installation](./installation#image)). Une instance modifiée et proposée en ligne doit publier ses sources.
+**Code source et image.** Le code de Kalende 1.1.0 est publié sur [GitHub](https://github.com/cunae-dev/kalende), sous licence AGPL-3.0, et son image sur `ghcr.io/cunae-dev/kalende` ([voir l'installation](./installation#image)). Une instance modifiée et proposée en ligne doit publier ses sources.
 
 :::
 

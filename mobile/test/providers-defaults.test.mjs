@@ -45,8 +45,8 @@ test('defaultReferences et missingDefaultReferences évitent les doublons sans c
   assert.deepEqual(missing, ['Internet']);
 });
 
-test('defaultReferences mobile reste strictement aligné avec api/src/defaults.ts en FR et EN', () => {
-  for (const lang of ['fr', 'en']) {
+test('defaultReferences mobile reste strictement aligné avec api/src/defaults.ts pour toutes les langues du serveur', () => {
+  for (const lang of Object.keys(API_DEFAULTS)) {
     assert.deepEqual([...defaultReferences('categories', lang)], [...API_DEFAULTS[lang].category]);
     assert.deepEqual([...defaultReferences('income-types', lang)], [...API_DEFAULTS[lang].income_type]);
     assert.deepEqual([...defaultReferences('payment-methods', lang)], [...API_DEFAULTS[lang].payment_method]);

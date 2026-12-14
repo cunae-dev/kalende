@@ -1,0 +1,16 @@
+Ciao {{displayName}},
+
+C’è un invito che ti aspetta: unisciti a {{householdName}} su Kalende per seguire insieme abbonamenti e spese ricorrenti.
+
+Hai già un account con questo indirizzo: lo conservi, con la stessa password.
+
+Attenzione: unendoti a {{householdName}} lasci il tuo spazio attuale, {{currentHouseholdName}}. Se ne sei l’unico membro, verrà eliminato con i suoi dati: esportali prima con «Esporta i miei dati» nelle Impostazioni.
+
+Nulla cambia finché non confermi: accedi e Kalende ti mostra cosa cambia prima di chiedere il tuo consenso. Il link è valido per {{expiresIn}}:
+{{link}}
+
+Non ti aspettavi questo invito? Ignora questa e-mail: nel tuo account non cambia nulla.
+
+—
+Kalende, per tenere d’occhio abbonamenti e spese ricorrenti.
+Questa e-mail è inviata automaticamente: non rispondere.

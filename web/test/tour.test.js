@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readTourDone, saveTourDone, spotlight, tourSteps } from '../src/lib/tour.ts';
-import { fr } from '../src/lib/i18n/fr.ts';
-import { en } from '../src/lib/i18n/en.ts';
+import fr from '../src/lib/i18n/messages/fr.json' with { type: 'json' };
+import en from '../src/lib/i18n/messages/en.json' with { type: 'json' };
 
 test('deux étapes : abonnements sur l’accueil, puis revenus', () => {
   assert.deepEqual(tourSteps.map(({ id, section }) => [id, section]), [['commitments', 'accueil'], ['incomes', 'revenus']]);

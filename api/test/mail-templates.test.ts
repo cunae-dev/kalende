@@ -68,7 +68,7 @@ describe('modèles de mail', () => {
   });
 
   it('aucun mail ne parle de « foyer » ni de « household » (hors variables {{householdName}} et {{currentHouseholdName}})', async () => {
-    for (const prefix of ['', 'en/']) {
+    for (const prefix of ['', 'en/', 'de/', 'es/', 'nl/', 'pt/', 'it/', 'pl/', 'sv/', 'cs/', 'da/']) {
       const files = ['layout.html', ...Object.keys(usages).flatMap((usage) => ['subject.txt', 'body.txt', 'body.html'].map((name) => `${usage}/${name}`))];
       for (const file of files) {
         const content = (await read(`${prefix}${file}`)).replace(/\{\{(current)?householdName\}\}/gi, '');
@@ -80,7 +80,7 @@ describe('modèles de mail', () => {
   // Polices de l'app (Bricolage Grotesque pour le titre, Manrope pour le texte) : nommées en tête
   // de pile, sans chargement ; un client qui ne les a pas retombe sur une police sans empattement.
   it('polices de l’app partout, plus de Georgia ni de police par défaut sur les boutons', async () => {
-    for (const prefix of ['', 'en/']) {
+    for (const prefix of ['', 'en/', 'de/', 'es/', 'nl/', 'pt/', 'it/', 'pl/', 'sv/', 'cs/', 'da/']) {
       const layout = await read(`${prefix}layout.html`);
       assert.doesNotMatch(layout, /Georgia|,serif;/, `${prefix}layout.html`);
       assert.match(layout, /font-family:'Bricolage Grotesque',Manrope,[^;]*sans-serif;[^"]*">Kalende</, `${prefix}layout.html : titre`);

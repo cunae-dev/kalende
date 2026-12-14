@@ -1,0 +1,16 @@
+Hej {{displayName}}
+
+Velkommen til Kalende! Indtast denne kode på bekræftelsesskærmen for at aktivere din konto:
+
+{{code}}
+
+Koden gælder i {{expiresIn}}.
+
+Du kan også aktivere din konto via dette link:
+{{link}}
+
+Hvis du ikke har oprettet en Kalende-konto, kan du se bort fra mailen. Kontoen bliver ikke aktiveret.
+
+—
+Kalende hjælper dig med at holde styr på abonnementer og faste udgifter.
+Denne mail er sendt automatisk. Undlad at svare på den.

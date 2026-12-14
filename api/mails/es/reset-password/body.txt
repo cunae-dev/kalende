@@ -1,0 +1,17 @@
+Hola, {{displayName}}:
+
+Se ha solicitado una contraseña nueva para tu cuenta de Kalende. Elígela con este enlace, válido durante {{expiresIn}} y de un solo uso:
+
+{{link}}
+
+En la aplicación móvil también puedes introducir este código:
+
+{{code}}
+
+Cuando cambies la contraseña, Kalende cerrará tu sesión en todos tus dispositivos: vuelve a iniciar sesión con la nueva.
+
+¿No lo has pedido? Ignora este correo: tu contraseña no cambia.
+
+—
+Kalende, el seguimiento de tus suscripciones y gastos recurrentes.
+Este correo se envía automáticamente: no respondas.

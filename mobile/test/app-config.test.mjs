@@ -6,11 +6,11 @@ import { URL } from 'node:url';
 const appJson = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8'));
 const pkgJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('app.json et package.json partagent la même version 1.0.0 et versionCode/buildNumber 25', () => {
-  assert.equal(appJson.expo.version, '1.0.0');
+test('app.json et package.json partagent la même version 1.1.0 et versionCode/buildNumber 26', () => {
+  assert.equal(appJson.expo.version, '1.1.0');
   assert.equal(pkgJson.version, appJson.expo.version);
-  assert.equal(appJson.expo.android.versionCode, 25);
-  assert.equal(appJson.expo.ios.buildNumber, '25');
+  assert.equal(appJson.expo.android.versionCode, 26);
+  assert.equal(appJson.expo.ios.buildNumber, '26');
 });
 
 test('identifiant définitif fr.kalende.app, le même sur Android et iOS', () => {

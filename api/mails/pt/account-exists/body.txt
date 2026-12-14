@@ -1,0 +1,13 @@
+Olá,
+
+Já existe uma conta Kalende associada a este endereço. Se tentou criar uma conta, basta iniciar sessão.
+
+{{link}}
+
+Esqueceu-se da palavra-passe? Escolha «Esqueceu-se da palavra-passe?» na página de início de sessão.
+
+Se não tentou criar uma conta, ignore este e-mail: nada mudou na sua conta.
+
+—
+Kalende, o acompanhamento das suas subscrições e despesas recorrentes.
+Este e-mail é enviado automaticamente: não responda.

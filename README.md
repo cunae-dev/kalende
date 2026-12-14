@@ -43,7 +43,7 @@ Kalende is not a budgeting app. You enter your subscriptions and recurring incom
 - **Business and personal spending**: optional per space, "Pro" badge, separate totals, limit on personal spending.
 - **Your data**: CSV export, account deletion and purge of the space.
 - **API**: personal tokens, read-only or read-write.
-- **Every day**: English and French, light, dark or system theme, three accent colours, installable web app, Android app with local reminders, demo mode.
+- **Every day**: eleven languages (English, French, German, Spanish, Italian, Dutch, Portuguese, Polish, Swedish, Czech, Danish), light, dark or system theme, three accent colours, installable web app, Android app with local reminders, demo mode.
 
 ## Two ways to use it
 
@@ -72,7 +72,7 @@ docker compose logs kalende | grep "installation :"
 
 Open `http://127.0.0.1:3000`, enter the setup code, then create your admin account. HTTPS, access from other devices, email, backups and updates are covered in the [installation guide](https://doc.kalende.fr/en/installation).
 
-Published images: `ghcr.io/cunae-dev/kalende:<version>` (for example `ghcr.io/cunae-dev/kalende:1.0.0`, no `v` prefix) and `ghcr.io/cunae-dev/kalende:latest`. To build it yourself from the sources: `docker build -t kalende .`, then `KALENDE_IMAGE=kalende` in `.env`.
+Published images: `ghcr.io/cunae-dev/kalende:<version>` (for example `ghcr.io/cunae-dev/kalende:1.1.0`, no `v` prefix) and `ghcr.io/cunae-dev/kalende:latest`. To build it yourself from the sources: `docker build -t kalende .`, then `KALENDE_IMAGE=kalende` in `.env`.
 
 ## Android
 

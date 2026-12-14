@@ -1,0 +1,12 @@
+Dobrý den, {{displayName}},
+
+Máte pozvánku do prostoru {{householdName}} v Kalende, kde můžete společně sledovat předplatná a pravidelné výdaje.
+
+Pro aktivaci účtu si zvolte heslo. Odkaz platí {{expiresIn}}:
+{{link}}
+
+Pokud jste pozvánku nečekali, tento e-mail ignorujte. Přístup nebude udělen.
+
+—
+Kalende vám pomáhá sledovat předplatná a pravidelné výdaje.
+Tento e-mail byl odeslán automaticky. Neodpovídejte na něj.

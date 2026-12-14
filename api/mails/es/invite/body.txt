@@ -1,0 +1,12 @@
+Hola, {{displayName}}:
+
+Te han invitado a unirte a {{householdName}} en Kalende para seguir juntos las suscripciones y los gastos recurrentes.
+
+Elige tu contraseña para activar tu cuenta. El enlace es válido durante {{expiresIn}}:
+{{link}}
+
+Si no esperabas esta invitación, ignora este correo: no se abrirá ningún acceso.
+
+—
+Kalende, el seguimiento de tus suscripciones y gastos recurrentes.
+Este correo se envía automáticamente: no respondas.

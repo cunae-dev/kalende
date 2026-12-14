@@ -1,0 +1,16 @@
+Hej {{displayName}}
+
+Du er inviteret til området {{householdName}} i Kalende, hvor I sammen kan holde styr på abonnementer og faste udgifter.
+
+Du har allerede en konto med denne adresse. Du beholder både kontoen og adgangskoden.
+
+Bemærk! Når du tilmelder dig {{householdName}}, forlader du dit nuværende område, {{currentHouseholdName}}. Hvis du er det eneste medlem, slettes området og alle dets data. Eksportér først dine data ved at vælge »Eksporter mine data« under »Indstillinger«.
+
+Intet ændres, før du bekræfter. Log ind, så viser Kalende dig ændringerne, før du bliver bedt om at godkende dem. Linket gælder i {{expiresIn}}:
+{{link}}
+
+Hvis du ikke ventede denne invitation, kan du se bort fra mailen. Intet ændres på din konto.
+
+—
+Kalende hjælper dig med at holde styr på abonnementer og faste udgifter.
+Denne mail er sendt automatisk. Undlad at svare på den.

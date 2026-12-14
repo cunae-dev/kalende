@@ -1,0 +1,11 @@
+Dobrý den, {{displayName}},
+
+Chcete tuto adresu používat pro svůj účet Kalende. Potvrďte ji pomocí jednorázového odkazu, který platí {{expiresIn}}:
+
+{{link}}
+
+Pokud jste o změnu nežádali, tento e-mail ignorujte. Adresa u vašeho účtu se nezmění.
+
+—
+Kalende vám pomáhá sledovat předplatná a pravidelné výdaje.
+Tento e-mail byl odeslán automaticky. Neodpovídejte na něj.

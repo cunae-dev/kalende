@@ -1,0 +1,12 @@
+Ciao {{displayName}},
+
+Hai ricevuto un invito a unirti a {{householdName}} su Kalende per seguire insieme abbonamenti e spese ricorrenti.
+
+Scegli la password per attivare il tuo account. Il link è valido per {{expiresIn}}:
+{{link}}
+
+Se non ti aspettavi questo invito, ignora questa e-mail: non verrà aperto alcun accesso.
+
+—
+Kalende, per tenere d’occhio abbonamenti e spese ricorrenti.
+Questa e-mail è inviata automaticamente: non rispondere.

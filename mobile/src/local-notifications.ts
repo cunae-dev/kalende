@@ -1,7 +1,7 @@
 // Planification pure des rappels locaux (Android & iOS), sans dépendance Expo :
 // 1. Un résumé quotidien à 09:00 heure locale avant les prochaines dépenses.
 // 2. Un rappel mensuel à 09:00 en début de mois (le 1er) ou le jour choisi (1 à 31).
-import type { Locale, Occurrence } from './shared.ts';
+import { intlLocale, type Locale, type Occurrence } from './shared.ts';
 import { mFor } from './texts.ts';
 
 export const reminderDays = [1, 3, 7] as const;
@@ -119,7 +119,7 @@ export function notificationWindow(todayIso: string, horizonDays = 60): { from: 
 
 function formatAmount(cents: number, currency: string, lang: Locale): string {
   try {
-    return new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'fr-FR', {
+    return new Intl.NumberFormat(intlLocale(lang), {
       style: 'currency',
       currency,
     }).format(cents / 100);
@@ -131,7 +131,7 @@ function formatAmount(cents: number, currency: string, lang: Locale): string {
 function formatShortDate(iso: string, lang: Locale): string {
   const parts = parseIsoDate(iso);
   if (!parts) return iso;
-  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'fr-FR', {
+  return new Intl.DateTimeFormat(intlLocale(lang), {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',
@@ -139,7 +139,7 @@ function formatShortDate(iso: string, lang: Locale): string {
 }
 
 function formatMonthLabel(year: number, month: number, lang: Locale): string {
-  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'fr-FR', {
+  return new Intl.DateTimeFormat(intlLocale(lang), {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
